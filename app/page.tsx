@@ -1,8 +1,8 @@
 import HeroSection from "./herosection";
-import MovieCard from "./movieCard";
+import MovieCard from "../components/movie-card";
 import { Icon } from "@iconify/react";
 import { getTrendingMovies, getTrendingTVShows } from "@/lib/movie";
-import Header from "./components/layouts/header";
+import Header from "../components/layouts/header";
 
 export default async function Home() {
   const trendingMovies = await getTrendingMovies();

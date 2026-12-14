@@ -3,7 +3,7 @@ import { Search, MoveRight } from "lucide-react";
 import { Icon } from "@iconify/react";
 // import { useState } from "react";
 import clsx from "clsx";
-import Header from "./components/layouts/header";
+import Header from "../components/layouts/header";
 
 import {
   CarouselContent,
@@ -11,7 +11,7 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel"
-import HeroCarousel from "./components/hero-carousel";
+import HeroCarousel from "../components/hero-carousel";
 import { getNowPlayingMovies } from "@/lib/movie";
 
 export default async function HeroSection() {
