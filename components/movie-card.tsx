@@ -19,9 +19,9 @@ export default function MovieCard({movie}: MovieCardProps) {
                     height={300}
                     className="w-full h-auto"
                 />
-                <div className="h-[25%] bottom-0 top-auto absolute inset-0 bg-linear-to-b from-transparent to-black/25 pointer-events-none"></div>
-                <span className="absolute bg-white text-[0.5rem] px-2 py-1 bottom-4 left-4 font-semibold tracking-widest">HD</span>
-                <span className="absolute bg-red-600 text-white text-[0.5rem] p-4 right-4 bottom-4 md:-bottom-1 font-semibold tracking-widest opacity-100 md:opacity-0 group-hover:opacity-100 group-hover:bottom-4 transition-all duration-300 ease-in-out">
+                <div className="h-[25%] top-0 bottom-auto absolute inset-0 bg-linear-to-t from-transparent to-black/25 pointer-events-none"></div>
+                <span className="absolute bg-white text-[0.5rem] px-2 py-1 top-4 left-4 font-semibold tracking-widest">HD</span>
+                <span className="absolute bg-red-600 text-white text-[0.5rem] p-4 right-4 top-4 md:-top-1 font-semibold tracking-widest opacity-100 md:opacity-0 group-hover:opacity-100 group-hover:top-4 transition-all duration-300 ease-in-out">
                     <Icon icon="bx:play" height="2em" />
                 </span>
             </div>
