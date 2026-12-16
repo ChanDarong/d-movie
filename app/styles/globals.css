@@ -235,3 +235,26 @@ body {
     @apply font-sans;
   }
 }
+
+@utility nav-link {
+  position: relative;
+
+  &::after {
+    background: currentColor;
+    bottom: -0.2rem;
+    content: "";
+    height: 1px;
+    left: 0;
+    position: absolute;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 240ms ease;
+    width: 100%;
+  }
+
+  &:hover::after,
+  &.active::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+}
