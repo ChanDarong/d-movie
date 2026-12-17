@@ -35,6 +35,9 @@ import {
 export default function Header({ className }: { className?: string }) {
     const [menuOpened, setMenuOpened] = useState(false)
     const toggleMenu = () => setMenuOpened(!menuOpened)
+
+    const [open, setOpen] = useState(false)
+
     const pathname = usePathname()
 
     const generes = getGeneres();
@@ -84,7 +87,11 @@ export default function Header({ className }: { className?: string }) {
                 <NavigationMenu className="hidden md:flex">
                     <NavigationMenuList className="gap-10 uppercase tracking-widest text-sm">
                         <NavigationMenuItem>
-                            <NavigationMenuLink href="/" className={clsx(
+                            <NavigationMenuLink 
+                                render={
+                                    <Link href="/">Home</Link>
+                                }
+                                className={clsx(
                                     "nav-link",
                                     { "active": pathname === "/" }
                                 )}
@@ -113,7 +120,11 @@ export default function Header({ className }: { className?: string }) {
                             </NavigationMenuContent>
                         </NavigationMenuItem>
                         <NavigationMenuItem>
-                            <NavigationMenuLink href="/movies" className={clsx(
+                            <NavigationMenuLink 
+                                render={
+                                    <Link href="/movies">Movies</Link>
+                                }
+                                className={clsx(
                                     "nav-link",
                                     { "active": pathname === "/movies" }
                                 )}
@@ -122,10 +133,15 @@ export default function Header({ className }: { className?: string }) {
                             </NavigationMenuLink>
                         </NavigationMenuItem>
                         <NavigationMenuItem>
-                            <NavigationMenuLink href="/tv-shows" className={clsx(
+                            <NavigationMenuLink
+                                render={
+                                    <Link href="/tv-shows">TV Shows</Link>
+                                }
+                                className={clsx(
                                     "nav-link",
                                     { "active": pathname === "/tv-shows" }
                                 )}
+                                onClick={() => setOpen(false)}
                             >
                                 TV Shows
                             </NavigationMenuLink>
@@ -140,7 +156,7 @@ export default function Header({ className }: { className?: string }) {
                     <Search size={20} />
                 </button>
                 <div className="md:hidden flex align-center">
-                    <Drawer swipeDirection="right">
+                    <Drawer swipeDirection="right" open={open} onOpenChange={setOpen}>
                         <DrawerTrigger>
                             {/* <div className="cursor-pointer list-none relative z-10" onClick={toggleMenu}> */}
                             <div className="cursor-pointer list-none relative z-10">
@@ -154,10 +170,16 @@ export default function Header({ className }: { className?: string }) {
                             <DrawerHeader className="flex justify-end">
                                 <DrawerClose className="text-end uppercase text-xs tracking-widest">Cancel</DrawerClose>
                             </DrawerHeader>
-                            <div className="h-full flex flex-col justify-center px-10">
+                            <div className="h-full flex flex-col justify-center p-10 overflow-y-auto">
                                <nav className="top-24 flex flex-col space-y-4 text-center">
                                     <div className="text-start text-5xl tracking-wide font-plus-jakarta-sans border-b border-white/50 mb-0 relative">
-                                        <Link href="/" className="block py-7 w-full">Home</Link>
+                                        <Link 
+                                            href="/" 
+                                            onClick={() => setOpen(false)}
+                                            className="block py-7 w-full"
+                                        >
+                                            Home
+                                        </Link>
                                     </div>
                                     <Collapsible className="text-start border-b border-white/50 mb-0 py-7">
                                         <CollapsibleTrigger>
@@ -168,7 +190,7 @@ export default function Header({ className }: { className?: string }) {
                                                 <li className="grid grid-cols-2 sm:grid-cols-3 gap-2 p-4">
                                                     {generes.map((genere) => (
                                                         <Link href="/"
-                                                            key={genere} 
+                                                            key={genere}
                                                             className="p-2 hover:bg-white hover:text-red-600"
                                                         >
                                                             {genere}
@@ -182,10 +204,22 @@ export default function Header({ className }: { className?: string }) {
                                         <Link href="/genre" className="block py-7 w-full">Genre</Link>
                                     </div> */}
                                     <div className="text-start text-5xl tracking-wide font-plus-jakarta-sans border-b border-white/50 mb-0">
-                                        <Link href="/movies" className="block py-7 w-full">Movies</Link>
+                                        <Link
+                                            href="/movies"
+                                            onClick={() => setOpen(false)}
+                                            className="block py-7 w-full"
+                                        >
+                                            Movies
+                                        </Link>
                                     </div>
                                     <div className="text-start text-5xl tracking-wide font-plus-jakarta-sans border-b border-white/50 mb-0">
-                                        <Link href="/tv-shows" className="block py-7 w-full">TV Shows</Link>
+                                        <Link
+                                            href="/tv-shows"
+                                            onClick={() => setOpen(false)}
+                                            className="block py-7 w-full"
+                                        >
+                                            TV Shows
+                                        </Link>
                                     </div>
                                 </nav> 
                             </div>
