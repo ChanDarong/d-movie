@@ -122,11 +122,11 @@ export default function Header({ className }: { className?: string }) {
                         <NavigationMenuItem>
                             <NavigationMenuLink 
                                 render={
-                                    <Link href="/movies">Movies</Link>
+                                    <Link href="/movie">Movies</Link>
                                 }
                                 className={clsx(
                                     "nav-link",
-                                    { "active": pathname === "/movies" }
+                                    { "active": pathname === "/movie" }
                                 )}
                             >
                                 Movies
@@ -152,9 +152,9 @@ export default function Header({ className }: { className?: string }) {
 
             </nav>
             <div className="flex justify-self-end gap-5">
-                <button className="icon-button" aria-label="Search" aria-expanded="false">
+                <Link href="/search" className="icon-button" aria-label="Search" aria-expanded="false">
                     <Search size={20} />
-                </button>
+                </Link>
                 <div className="md:hidden flex align-center">
                     <Drawer swipeDirection="right" open={open} onOpenChange={setOpen}>
                         <DrawerTrigger>
@@ -205,7 +205,7 @@ export default function Header({ className }: { className?: string }) {
                                     </div> */}
                                     <div className="text-start text-5xl tracking-wide font-plus-jakarta-sans border-b border-white/50 mb-0">
                                         <Link
-                                            href="/movies"
+                                            href="/movie"
                                             onClick={() => setOpen(false)}
                                             className="block py-7 w-full"
                                         >
