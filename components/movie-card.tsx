@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { Icon } from "@iconify/react";
 import type { Movie } from "@/lib/movie";
+import Link from "next/link";
 
 type MovieCardProps = {
     movie: Movie;
@@ -10,7 +11,7 @@ type MovieCardProps = {
 
 export default function MovieCard({movie}: MovieCardProps) {
     return (<>
-        <div className="flex flex-col gap-4">
+        <Link href={`/movie/${movie.title}`} className="flex flex-col gap-4">
             <div className="relative group overflow-hidden">
                 <Image
                     src={movie.posterUrl}
@@ -30,9 +31,9 @@ export default function MovieCard({movie}: MovieCardProps) {
                 <p className="text-xs text-gray-500">
                     {movie.releaseDate.slice(0, 4)}
                     <span className="mx-1">·</span>
-                    {movie.rating.toFixed(1)}
+                    2h 30m
                 </p>
             </div>
-        </div>
+        </Link>
     </>)    
 }
