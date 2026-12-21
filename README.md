@@ -1,4 +1,4 @@
-# Darong Movie
+# D,Plex
 An online free movie and tv show website you can watch on your labtop, ipad, phone and many more
 
 ## About this project

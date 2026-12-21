@@ -48,7 +48,7 @@ export default function Header({ className }: { className?: string }) {
                 <h1 className="text-2xl font-bold font-plus-jakarta-sans">
                     D
                     <span className="text-red-500">,</span>
-                    MOVIE
+                    PLEX
                 </h1>
             </Link>
             <nav className="flex items-center">

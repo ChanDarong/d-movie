@@ -16,7 +16,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "D-Movie",
+  title: "D,Plex",
   description: "An online free movie and tv show website you can watch on your labtop, ipad, phone and many more devices",
 };
 
