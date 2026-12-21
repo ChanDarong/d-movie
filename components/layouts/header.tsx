@@ -151,7 +151,7 @@ export default function Header({ className }: { className?: string }) {
                 </NavigationMenu>
 
             </nav>
-            <div className="flex justify-self-end gap-5">
+            <div className="flex justify-self-end gap-5 items-center">
                 <Link href="/search" className="icon-button" aria-label="Search" aria-expanded="false">
                     <Search size={20} />
                 </Link>

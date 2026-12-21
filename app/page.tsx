@@ -3,6 +3,7 @@ import MovieCard from "../components/movie-card";
 import { Icon } from "@iconify/react";
 import { getTrendingMovies, getTrendingTVShows } from "@/lib/movie";
 import Header from "../components/layouts/header";
+import Link from "next/link";
 
 export default async function Home() {
   const trendingMovies = await getTrendingMovies();
@@ -19,10 +20,10 @@ export default async function Home() {
             <h3 className="text-[clamp(1.5rem,5vw,4rem)] font-extrabold font-plus-jakarta-sans">
               Trending Movies
             </h3>
-            <a href="#" className="flex items-center gap-2 text-sm border-b border-black py-2 tracking-widest">
+            <Link href="/movie" className="flex items-center gap-2 text-sm border-b border-black py-2 tracking-widest">
               View All
               <Icon icon="bi:arrow-right" />
-            </a>
+            </Link>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6">
             {trendingMovies.map((movie) => (
@@ -36,10 +37,10 @@ export default async function Home() {
             <h3 className="text-[clamp(1.5rem,5vw,4rem)] font-extrabold font-plus-jakarta-sans">
               Trending TV Shows
             </h3>
-            <a href="#" className="flex items-center gap-2 text-sm border-b border-black py-2 tracking-widest">
+            <Link href="/tv-shows" className="flex items-center gap-2 text-sm border-b border-black py-2 tracking-widest">
               View All
               <Icon icon="bi:arrow-right" />
-            </a>
+            </Link>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6">
             {trendingTVShows.map((tv) => (

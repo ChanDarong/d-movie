@@ -15,22 +15,14 @@ export default async function MovieDetails({ params }: MovieDetailsProps) {
             <DynamicTint src={BACKDROP} />
             <div className="absolute w-full h-full bg-(--tint) tint-fade z-1"></div>
 
-            <section className="px-4 lg:px-10 xl:px-20 pt-20 md:pt-26 lg:pt-30 pb-10 relative z-2">
-                {/* <Image src="https://media.themoviedb.org/t/p/w1920_and_h800_multi_faces/by8z9Fe8y7p4jo2YlW2SZDnptyT.jpg" alt={slug} width={1920} height={1080} className="w-full h-auto object-cover rounded-lg" /> */}
-                <div className="flex flex-col justify-end h-[300px] sm:h-[400px] md:h-[500px] lg:h-[500px] xl:h-[700px] relative">
-                    <iframe 
-                        id="iframe-player"
-                        width="100%" height="500" 
-                        className="h-full relative"
-                        scrolling="no" frameBorder={0} src="https://0123movie.space/mv/tt6263850/533535/" allowFullScreen title={slug} />
-                </div>
-            </section>
+            <section className="px-4 lg:px-10 xl:px-20 pt-60 lg:pt-60 pb-10 relative">
+                <Image src={BACKDROP} alt={slug} width={600} height={1066} className="absolute top-0 left-0 object-cover h-full w-full z-1" />
 
-            <section className="px-4 lg:px-10 xl:px-20 pt-10 lg:pt-20 pb-40 relative">
-                <Image src={BACKDROP} alt={slug} width={100} height={150} className="absolute top-0 left-0 object-cover h-full w-full z-1" />
-                <div className="absolute top-0 left-0 w-full h-full bg-(--tint) tint-fade [mask-image:linear-gradient(to_bottom,black,transparent)] z-2"></div>
-                <div className="absolute top-0 left-0 w-full h-full bg-(--tint) tint-fade [mask-image:linear-gradient(to_right,black,transparent)] z-2"></div>
-                <div className="absolute bottom-0 top-0 left-0 w-full h-full bg-(--tint) tint-fade [mask-image:linear-gradient(to_top,black,transparent_50%,transparent)] z-2"></div>
+                <div className="absolute hidden lg:block top-0 left-0 w-full h-full bg-(--tint) tint-fade [mask-image:linear-gradient(to_right,black,transparent)] z-2"></div>
+
+                <div className="absolute bottom-0 top-0 left-0 w-full h-full bg-(--tint) tint-fade [mask-image:linear-gradient(to_top,black,transparent_50%,transparent)] z-2 hidden lg:block"></div>
+                <div className="absolute bottom-0 top-0 left-0 w-full h-full bg-(--tint) tint-fade [mask-image:linear-gradient(to_top,black,black,transparent)] z-2 block lg:hidden"></div>
+                
                 <div className="flex gap-5 relative z-3 w-full lg:w-[70%]">
                     <div className="hidden lg:block">
                         <Image src="https://media.themoviedb.org/t/p/w440_and_h660_face/8cdWjvZQUExUUTzyp4t6EDMubfO.jpg" alt={slug} width={500} height={750} className=" h-auto object-cover rounded-lg" />
@@ -64,6 +56,19 @@ export default async function MovieDetails({ params }: MovieDetailsProps) {
                     </div>
                 </div>
             </section>
+
+            <section className="px-4 lg:px-10 xl:px-20 pt-10 md:pt-20 lg:pt-30 pb-10 relative z-2">
+                {/* <Image src="https://media.themoviedb.org/t/p/w1920_and_h800_multi_faces/by8z9Fe8y7p4jo2YlW2SZDnptyT.jpg" alt={slug} width={1920} height={1080} className="w-full h-auto object-cover rounded-lg" /> */}
+                <div className="flex flex-col justify-end h-[300px] sm:h-[400px] md:h-[500px] lg:h-[500px] xl:h-[700px] relative">
+                    <iframe 
+                        id="iframe-player"
+                        width="100%" height="500" 
+                        className="h-full relative"
+                        scrolling="no" frameBorder={0} src="https://0123movie.space/mv/tt6263850/533535/" allowFullScreen title={slug} />
+                </div>
+            </section>
+
+            
         </div>
     );
 }
