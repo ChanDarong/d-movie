@@ -22,7 +22,7 @@ export default async function TVShowsPage() {
                 </div>
             </section>
 
-            <section className="px-4 lg:px-10 xl:px-20 py-5">
+            <section className="px-4 lg:px-10 xl:px-20 pt-5">
                 <div className="flex gap-2 overflow-x-auto py-2 no-scrollbar">
                     {genres.map((genre) => (
                         <div key={genre} className="px-4 py-2 bg-neutral-800 text-white rounded-full text-sm font-semibold cursor-pointer text-nowrap">

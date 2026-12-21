@@ -28,7 +28,7 @@ export default async function MovieDetails({ params }: MovieDetailsProps) {
                         <Image src="https://media.themoviedb.org/t/p/w440_and_h660_face/8cdWjvZQUExUUTzyp4t6EDMubfO.jpg" alt={slug} width={500} height={750} className=" h-auto object-cover rounded-lg" />
                     </div>
                     <div className="flex flex-col gap-4">
-                        <h1 className="text-5xl font-semibold text-white font-plus-jakarta-sans text-center lg:text-left">Deadpool & Wolverine (2024)</h1>
+                        <h1 className="text-4xl md:text-4xl lg:text-5xl font-semibold text-white font-plus-jakarta-sans text-center lg:text-left">Deadpool & Wolverine (2024)</h1>
                         <div className="flex gap-6 justify-center lg:justify-start">
                             <div className="flex items-center gap-1">
                                 <svg aria-hidden="true" className="h-5 w-auto" fill="currentColor" height="48" viewBox="0 0 82 48" width="82" xmlns="http://www.w3.org/2000/svg">
