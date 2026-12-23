@@ -43,11 +43,11 @@ export default function Header({ className, genres }: { className?: string; genr
     return (<>
         <header className={clsx("text-white absolute w-full grid grid-cols-[1fr_auto_1fr] px-6 lg:px-10 xl:px-20 py-4 md:py-7", className)}>
             <Link href="/" className="flex items-center">
-                <h1 className="text-2xl font-bold font-plus-jakarta-sans">
-                    D
+                <p className="text-2xl font-bold font-plus-jakarta-sans">
+                    DH
                     <span className="text-red-500">,</span>
-                    PLEX
-                </h1>
+                    PLIX
+                </p>
             </Link>
             <nav className="flex items-center">
                 {/* <div className="hidden md:block">

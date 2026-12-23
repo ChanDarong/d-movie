@@ -12,6 +12,7 @@ export type Raw = {
   first_air_date?: string;
   genre_ids?: number[];
   vote_average: number;
+  vote_count?: number;
 };
 
 export type ListResponse<T> = { results: T[] };

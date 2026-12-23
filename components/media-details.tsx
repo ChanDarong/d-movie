@@ -4,6 +4,8 @@ import DynamicTint from "@/components/dynamic-tint";
 import Player from "@/components/player";
 import { getMovieDetails, type MovieDetails } from "@/lib/movie";
 import { getTVShowDetails } from "@/lib/tv";
+import { SITE_URL } from "@/lib/seo";
+import { mediaHref } from "@/lib/utils";
 
 type MediaDetailsProps = {
     params: Promise<{ slug: string }>;
@@ -19,6 +21,29 @@ export default async function MediaDetails({ params, mediaType }: MediaDetailsPr
         : null;
     if (!movie) notFound();
 
+    const kind = mediaType === "tv" ? "tv" : "movie";
+    const jsonLd = {
+        "@context": "https://schema.org",
+        "@type": mediaType === "tv" ? "TVSeries" : "Movie",
+        name: movie.title,
+        description: movie.overview,
+        image: [movie.posterUrl, movie.backdropUrl].filter(Boolean),
+        url: `${SITE_URL}${mediaHref(kind === "tv" ? "/tv-shows" : "/movie", movie)}`,
+        ...(movie.releaseDate ? { datePublished: movie.releaseDate } : {}),
+        ...(movie.genres.length ? { genre: movie.genres } : {}),
+        ...(movie.director ? { director: { "@type": "Person", name: movie.director } } : {}),
+        ...(movie.rating > 0 && movie.voteCount > 0
+            ? {
+                  aggregateRating: {
+                      "@type": "AggregateRating",
+                      ratingValue: movie.rating.toFixed(1),
+                      ratingCount: movie.voteCount,
+                      bestRating: 10,
+                  },
+              }
+            : {}),
+    };
+
     const year = movie.releaseDate.slice(0, 4);
     const runtime = movie.runtime ? `${Math.floor(movie.runtime / 60)}h ${movie.runtime % 60}m` : "";
     // Server 1 (movies): aggregator that picks a working host per title — needs both ids, bare /mv/tt 404s
@@ -30,6 +55,10 @@ export default async function MediaDetails({ params, mediaType }: MediaDetailsPr
 
     return (
         <div className="relative bg-black">
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+            />
             <DynamicTint src={movie.backdropUrl} />
             <div className="absolute w-full h-full bg-(--tint) tint-fade z-1"></div>
 

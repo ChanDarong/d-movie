@@ -5,6 +5,7 @@ import Header from "../components/layouts/header";
 import Footer from "../components/layouts/footer";
 import { Suspense } from "react";
 import { getGenres } from "@/lib/movie";
+import { SITE_NAME, SITE_URL } from "@/lib/seo";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -17,8 +18,26 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "D,Plex",
-  description: "An online free movie and tv show website you can watch on your labtop, ipad, phone and many more devices",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "DHPlix — Watch Free Movies & TV Shows Online in HD",
+    template: `%s | ${SITE_NAME}`,
+  },
+  description:
+    "Stream free movies and TV shows online in HD on DHPlix. No sign-up needed — watch on your laptop, iPad, phone and more.",
+  openGraph: {
+    type: "website",
+    siteName: SITE_NAME,
+    locale: "en_US",
+    images: [{ url: "/homepagebanner.jpg", width: 2000, height: 1125 }],
+  },
+  twitter: { card: "summary_large_image" },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
+  },
+  icons: { icon: "/favicon.ico" },
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {

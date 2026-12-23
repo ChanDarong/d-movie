@@ -33,6 +33,7 @@ export type MovieDetails = {
   backdropUrl: string;
   releaseDate: string;
   rating: number;
+  voteCount: number;
   runtime: number;
   genres: string[];
   overview: string;
@@ -117,6 +118,7 @@ export async function getMovieDetails(id: number): Promise<MovieDetails | null> 
       backdropUrl: backdropUrl(data.backdrop_path ?? null),
       releaseDate: data.release_date ?? "",
       rating: data.vote_average,
+      voteCount: data.vote_count ?? 0,
       runtime: data.runtime ?? 0,
       genres: data.genres.map((genre) => genre.name),
       overview: data.overview,

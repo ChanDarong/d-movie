@@ -7,7 +7,8 @@ import SearchContent from "./search-content";
 
 export const metadata: Metadata = {
     title: "Search",
-    description: "Search for your favorite movies",
+    description: "Search for your favorite movies and TV shows",
+    robots: { index: false, follow: true },
 };
 
 type SearchProps = {

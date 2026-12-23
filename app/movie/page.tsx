@@ -6,7 +6,8 @@ import MovieBrowser from "@/components/movie-browser";
 
 export const metadata: Metadata = {
     title: "Movies",
-    description: "Explore your favorite movies",
+    description: "Explore and watch movies online free on DHPlix — browse by genre, trending and new releases.",
+    alternates: { canonical: "/movie" },
 };
 
 type MoviesPageProps = { searchParams: Promise<{ genre?: string }> };

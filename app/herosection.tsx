@@ -20,6 +20,7 @@ export default async function HeroSection() {
     const nowPlayingMovies = await getNowPlayingMovies();
 
     return (<>
+        <h1 className="sr-only">Watch Movies &amp; TV Shows Online Free on DHPlix</h1>
         <div className="h-[45vh] md:h-screen text-white relative border-b-2">
             <div className="relative h-full">
                 <HeroCarousel 
@@ -34,7 +35,7 @@ export default async function HeroSection() {
                             <CarouselItem className="relative h-full pl-0" key={movie.id}>
                                 <Image 
                                     src={movie.backdropUrl} 
-                                    alt="Home Banner" 
+                                    alt={movie.title}
                                     width={1920}
                                     height={1080}
                                     priority

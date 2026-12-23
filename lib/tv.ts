@@ -67,6 +67,7 @@ export async function getTVShowDetails(id: number): Promise<MovieDetails | null>
             backdropUrl: backdropUrl(data.backdrop_path ?? null),
             releaseDate: data.first_air_date ?? "",
             rating: data.vote_average,
+            voteCount: data.vote_count ?? 0,
             runtime: data.episode_run_time?.[0] ?? 0,
             genres: data.genres.map((genre) => genre.name),
             overview: data.overview,

@@ -2,21 +2,21 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
     title: "Terms of Service",
-    description: "Terms of Service for DPLEX",
+    description: "Terms of Service for DHPlix",
 };
 
 const sections: { title: string; body: React.ReactNode }[] = [
     {
-        title: "1. About DPLEX",
+        title: "1. About DHPlix",
         body: (
             <>
                 <p>
-                    DPLEX is an online platform that allows users to discover movies and TV shows
+                    DHPlix is an online platform that allows users to discover movies and TV shows
                     and access video playback through third-party services.
                 </p>
                 <p>
                     We use external APIs and third-party sources to retrieve movie information,
-                    images, metadata, and video playback sources. DPLEX does not own, produce, or
+                    images, metadata, and video playback sources. DHPlix does not own, produce, or
                     claim ownership of any movies, TV shows, images, or other third-party content
                     displayed or accessed through our website.
                 </p>
@@ -29,10 +29,10 @@ const sections: { title: string; body: React.ReactNode }[] = [
             <>
                 <p>
                     All movies, TV shows, posters, images, descriptions, and video content available
-                    through DPLEX belong to their respective owners and copyright holders.
+                    through DHPlix belong to their respective owners and copyright holders.
                 </p>
                 <p>
-                    DPLEX does not host or store video content on its own servers. Video playback is
+                    DHPlix does not host or store video content on its own servers. Video playback is
                     provided through external third-party sources.
                 </p>
                 <p>
@@ -48,7 +48,7 @@ const sections: { title: string; body: React.ReactNode }[] = [
         body: (
             <>
                 <p>
-                    DPLEX does not require users to create an account, register, or log in to browse
+                    DHPlix does not require users to create an account, register, or log in to browse
                     or watch movies and TV shows.
                 </p>
                 <p>We do not ask users to provide personal information to access our services.</p>
@@ -65,7 +65,7 @@ const sections: { title: string; body: React.ReactNode }[] = [
         body: (
             <>
                 <p>
-                    DPLEX relies on external APIs and third-party services to provide certain
+                    DHPlix relies on external APIs and third-party services to provide certain
                     features and content.
                 </p>
                 <p>
@@ -87,10 +87,10 @@ const sections: { title: string; body: React.ReactNode }[] = [
                     All trademarks, logos, movie titles, TV-show titles, and copyrighted materials
                     belong to their respective owners.
                 </p>
-                <p>DPLEX does not claim ownership of any third-party intellectual property.</p>
+                <p>DHPlix does not claim ownership of any third-party intellectual property.</p>
                 <p>
                     If you are a copyright owner or authorized representative and believe that
-                    content accessible through DPLEX infringes your rights, please contact us so we
+                    content accessible through DHPlix infringes your rights, please contact us so we
                     can review your concern and take appropriate action where applicable.
                 </p>
             </>
@@ -101,7 +101,7 @@ const sections: { title: string; body: React.ReactNode }[] = [
         body: (
             <>
                 <p>
-                    DPLEX is provided on an &quot;as is&quot; and &quot;as available&quot; basis
+                    DHPlix is provided on an &quot;as is&quot; and &quot;as available&quot; basis
                     without warranties of any kind.
                 </p>
                 <p>
@@ -109,7 +109,7 @@ const sections: { title: string; body: React.ReactNode }[] = [
                     accessible.
                 </p>
                 <p>
-                    To the extent permitted by applicable law, DPLEX shall not be held responsible
+                    To the extent permitted by applicable law, DHPlix shall not be held responsible
                     for any damages, losses, or issues arising from the use of third-party services
                     or content accessed through our website.
                 </p>
@@ -125,7 +125,7 @@ const sections: { title: string; body: React.ReactNode }[] = [
                     changes will become effective when published on this page.
                 </p>
                 <p>
-                    Your continued use of DPLEX after changes are published means you accept the
+                    Your continued use of DHPlix after changes are published means you accept the
                     updated terms.
                 </p>
             </>
@@ -154,7 +154,7 @@ export default function TermsPage() {
             <main className="px-4 lg:px-10 xl:px-20 py-10 lg:py-14">
                 <article className="max-w-3xl">
                     <p className="mt-6">
-                        Welcome to DPLEX. By accessing and using our website, you agree to the following
+                        Welcome to DHPlix. By accessing and using our website, you agree to the following
                         Terms of Service. Please read them carefully.
                     </p>
                     {sections.map((section) => (
@@ -165,7 +165,7 @@ export default function TermsPage() {
                             </div>
                         </section>
                     ))}
-                    <p className="mt-10">Thank you for using DPLEX.</p>
+                    <p className="mt-10">Thank you for using DHPlix.</p>
                 </article>
             </main>
 

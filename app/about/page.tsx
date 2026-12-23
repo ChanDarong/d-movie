@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
     title: "About",
-    description: "Learn about DPLEX — a free way to discover and watch movies and TV shows",
+    description: "Learn about DHPlix — a free way to discover and watch movies and TV shows",
 };
 
 const features = [
@@ -29,13 +29,13 @@ export default function AboutPage() {
         <div className="relative flex flex-col">
             <section className="px-4 lg:px-10 xl:px-20 pt-20 pb-7 bg-black">
                 <div className="flex flex-col justify-end h-full">
-                    <h1 className="text-[clamp(2rem,7vw,7rem)] font-semibold font-plus-jakarta-sans text-white">About DPLEX</h1>
+                    <h1 className="text-[clamp(2rem,7vw,7rem)] font-semibold font-plus-jakarta-sans text-white">About DHPlix</h1>
                 </div>
             </section>
             <main className="px-4 lg:px-10 xl:px-20 py-10 lg:py-14">
                 <article className="max-w-3xl">
                     <p className="mt-6">
-                        DPLEX is a free online platform for discovering and watching movies and TV
+                        DHPlix is a free online platform for discovering and watching movies and TV
                         shows. We bring together information, ratings, and playback in one clean,
                         simple interface — so you can spend less time searching and more time
                         watching.
@@ -53,14 +53,14 @@ export default function AboutPage() {
                     </section>
 
                     <section className="mt-10">
-                        <h2 className="text-xl font-semibold">How DPLEX Works</h2>
+                        <h2 className="text-xl font-semibold">How DHPlix Works</h2>
                         <div className="mt-3 space-y-3 text-muted-foreground leading-relaxed">
                             <p>
-                                Movie and TV show information on DPLEX — titles, posters, ratings,
+                                Movie and TV show information on DHPlix — titles, posters, ratings,
                                 descriptions — is provided by The Movie Database (TMDB).
                             </p>
                             <p>
-                                DPLEX does not host or store any video content on its own servers.
+                                DHPlix does not host or store any video content on its own servers.
                                 Playback is provided through external third-party sources, and all
                                 content belongs to its respective owners and copyright holders.
                             </p>
@@ -73,7 +73,7 @@ export default function AboutPage() {
                     <section className="mt-10">
                         <h2 className="text-xl font-semibold">Watch Anywhere</h2>
                         <p className="mt-3 text-muted-foreground leading-relaxed">
-                            DPLEX works on your laptop, tablet, and phone — any device with a modern
+                            DHPlix works on your laptop, tablet, and phone — any device with a modern
                             web browser. There is nothing to install.
                         </p>
                     </section>
