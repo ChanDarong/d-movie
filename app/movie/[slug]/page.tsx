@@ -1,6 +1,6 @@
 import { Suspense } from "react";
-import MovieDetails from "./movie-details";
-import Loading from "./loading";
+import MediaDetails from "@/components/media-details";
+import MediaDetailsSkeleton from "@/components/media-details-skeleton";
 
 type MovieDetailsProps = {
     params: Promise<{ slug: string }>;
@@ -10,9 +10,9 @@ export default function MovieDetailsPage({ params }: MovieDetailsProps) {
     return (
         <div className="relative flex flex-col">
             <Suspense
-                fallback={<Loading />}
+                fallback={<MediaDetailsSkeleton />}
             >
-                <MovieDetails params={params} />
+                <MediaDetails params={params} mediaType="movie" />
             </Suspense>
         </div>
     );

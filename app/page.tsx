@@ -1,7 +1,8 @@
 import HeroSection from "./herosection";
 import MovieCard from "../components/movie-card";
 import { Icon } from "@iconify/react";
-import { getTrendingMovies, getTrendingTVShows } from "@/lib/movie";
+import { getTrendingMovies } from "@/lib/movie";
+import { getTrendingTVShows } from "@/lib/tv";
 import Header from "../components/layouts/header";
 import Link from "next/link";
 
@@ -44,7 +45,7 @@ export default async function Home() {
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6">
             {trendingTVShows.map((tv) => (
-              <MovieCard key={tv.id} movie={tv} />
+              <MovieCard key={tv.id} movie={tv} basePath="/tv-shows" />
             ))}
           </div>
         </section>

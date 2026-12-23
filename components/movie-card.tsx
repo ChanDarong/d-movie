@@ -7,11 +7,12 @@ import Link from "next/link";
 
 type MovieCardProps = {
     movie: Movie;
+    basePath?: string;
 };
 
-export default function MovieCard({movie}: MovieCardProps) {
+export default function MovieCard({movie, basePath = "/movie"}: MovieCardProps) {
     return (<>
-        <Link href={`/movie/${movie.title}`} className="flex flex-col gap-4">
+        <Link href={`${basePath}/${movie.id}`} className="flex flex-col gap-4">
             <div className="relative group overflow-hidden">
                 <Image
                     src={movie.posterUrl}

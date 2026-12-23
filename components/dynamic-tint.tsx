@@ -10,6 +10,7 @@ import { Vibrant } from "node-vibrant/browser";
 // --tint CSS variable on <html>, so static CSS can tint itself to match.
 export default function DynamicTint({ src, fallback = "#431407" }: { src: string; fallback?: string }) {
     useEffect(() => {
+        if (!src) return;
         const root = document.documentElement;
         let cancelled = false;
         Vibrant.from(src)

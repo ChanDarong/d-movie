@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import SearchForm from "@/app/search/seach-form";
 import { Suspense } from "react";
-import BrowseSection from "./browse-section";
 import SearchResult from "./search-result";
 import SearchContent from "./search-content";
 

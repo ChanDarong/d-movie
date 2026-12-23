@@ -5,7 +5,7 @@ import { useState } from "react";
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { Search } from "lucide-react";
-import { getGeneres } from "@/lib/genre";
+import type { Genre } from "@/lib/movie";
 
 import {
   NavigationMenu,
@@ -32,15 +32,13 @@ import {
 } from "@/components/ui/collapsible"
 
 
-export default function Header({ className }: { className?: string }) {
+export default function Header({ className, genres }: { className?: string; genres: Genre[] }) {
     const [menuOpened, setMenuOpened] = useState(false)
     const toggleMenu = () => setMenuOpened(!menuOpened)
 
     const [open, setOpen] = useState(false)
 
     const pathname = usePathname()
-
-    const generes = getGeneres();
 
     return (<>
         <header className={clsx("text-white absolute w-full grid grid-cols-[1fr_auto_1fr] px-6 lg:px-10 xl:px-20 py-4 md:py-7", className)}>
@@ -106,11 +104,11 @@ export default function Header({ className }: { className?: string }) {
                             <NavigationMenuContent className="bg-red-600 text-white rounded-lg">
                                 <ul>
                                     <li className="grid grid-cols-4 gap-2 p-4">
-                                        {generes.map((genere) => (
+                                        {genres.map((genere) => (
                                             <NavigationMenuLink 
-                                                key={genere} 
+                                                key={genere.id} 
                                                 render={
-                                                    <Link href="/">{genere}</Link>
+                                                    <Link href={`/movie?genre=${genere.id}`}>{genere.name}</Link>
                                                 } 
                                                 className="p-2 hover:bg-white hover:text-red-600"
                                             />
@@ -188,12 +186,12 @@ export default function Header({ className }: { className?: string }) {
                                         <CollapsibleContent>
                                            <ul className="text-sm">
                                                 <li className="grid grid-cols-2 sm:grid-cols-3 gap-2 p-4">
-                                                    {generes.map((genere) => (
-                                                        <Link href="/"
-                                                            key={genere}
+                                                    {genres.map((genere) => (
+                                                        <Link href={`/movie?genre=${genere.id}`}
+                                                            key={genere.id}
                                                             className="p-2 hover:bg-white hover:text-red-600"
                                                         >
-                                                            {genere}
+                                                            {genere.name}
                                                         </Link>
                                                     ))}
                                                 </li>

@@ -4,6 +4,7 @@ import "./styles/globals.css";
 import Header from "../components/layouts/header";
 import Footer from "../components/layouts/footer";
 import { Suspense } from "react";
+import { getGenres } from "@/lib/movie";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -20,7 +21,8 @@ export const metadata: Metadata = {
   description: "An online free movie and tv show website you can watch on your labtop, ipad, phone and many more devices",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const genres = await getGenres();
   return (
     <html
       lang="en"
@@ -29,7 +31,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       {/* ColorZilla injects cz-shortcut-listen into <body> before React hydrates. */}
       <body className="min-h-full flex flex-col" suppressHydrationWarning>
         <Suspense fallback={<div className="text-white absolute w-full grid grid-cols-[1fr_auto_1fr] px-6 lg:px-10 xl:px-20 py-4 md:py-7" />}>
-          <Header className="z-10" />
+          <Header className="z-10" genres={genres} />
         </Suspense>
         {children}
         <Footer />
