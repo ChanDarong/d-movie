@@ -47,7 +47,7 @@ export default async function HeroSection() {
                                             <MoveRight size={16} />
                                         </div> */}
                                         <h2 className="text-[clamp(2rem,4vw,4rem)] leading-none font-bold font-plus-jakarta-sans">{movie.title}</h2>
-                                        <span className="text-xs uppercase tracking-widest">Action · Comedy · 1h 48m</span>
+                                        <span className="text-xs uppercase tracking-widest">{movie.genres.slice(0, 2).join(" · ")} · {movie.releaseDate.slice(0, 4)}</span>
                                     </div>
                                     <div className="flex gap-4 justify-between items-center justify-self-end">
                                         <div className="p-4 bg-white rounded-full">

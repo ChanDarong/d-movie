@@ -9,6 +9,7 @@ export type Movie = {
   releaseDate: string;
   rating: number;
   mediaType: "movie" | "tv";
+  runtime?: number; // minutes
 };
 
 export type Banner = {
@@ -17,9 +18,13 @@ export type Banner = {
   backdropUrl: string;
   releaseDate: string;
   rating: number;
+  genres: string[];
 };
 
 export type Genre = { id: number; name: string };
+
+export type Episode = { number: number; name: string };
+export type Season = { number: number; episodeCount: number; name: string; episodes: Episode[] };
 
 export type MovieDetails = {
   id: number;
@@ -34,20 +39,41 @@ export type MovieDetails = {
   director: string | null;
   createdBy: string | null;
   imdbId: string | null;
+  seasons?: Season[];
 };
 
 
 export async function getTrendingMovies(): Promise<Movie[]> {
   const data = await tmdb<ListResponse<Raw>>("/trending/movie/week");
-  return data.results.map(toMovie);
+  return withRuntime(data.results.map(toMovie));
 }
 
 export async function getNowPlayingMovies(): Promise<Banner[]> {
-  const data = await tmdb<ListResponse<Raw>>("/movie/now_playing");
-  return data.results.map((raw) => ({ ...toMovie(raw), backdropUrl: backdropUrl(raw.backdrop_path ?? null) }));
+  const [data, genreList] = await Promise.all([
+    tmdb<ListResponse<Raw>>("/movie/now_playing"),
+    getGenres(),
+  ]);
+  const names = new Map(genreList.map((g) => [g.id, g.name]));
+  return data.results.map((raw) => ({
+    ...toMovie(raw),
+    backdropUrl: backdropUrl(raw.backdrop_path ?? null),
+    genres: (raw.genre_ids ?? []).map((id) => names.get(id) ?? "").filter(Boolean),
+  }));
 }
 
 // ponytail: fixed sort — wire sort/genre params when the pills become functional
+// ponytail: one detail fetch per card for runtime (list endpoints omit it) — 'use cache' makes repeats free
+async function withRuntime(movies: Movie[]): Promise<Movie[]> {
+  return Promise.all(movies.map(async (movie) => {
+    try {
+      const details = await getMovieDetails(movie.id);
+      return { ...movie, runtime: details?.runtime ?? 0 };
+    } catch {
+      return { ...movie, runtime: 0 };
+    }
+  }));
+}
+
 export async function getMovies(page = 1, genre?: number): Promise<Movie[]> {
   const data = await tmdb<ListResponse<Raw>>("/discover/movie", {
     page: String(page),
@@ -56,7 +82,7 @@ export async function getMovies(page = 1, genre?: number): Promise<Movie[]> {
     "vote_count.gte": "20",
     ...(genre ? { with_genres: String(genre) } : {}),
   });
-  return data.results.map(toMovie);
+  return withRuntime(data.results.map(toMovie));
 }
 
 export async function getGenres(kind: "movie" | "tv" = "movie"): Promise<Genre[]> {

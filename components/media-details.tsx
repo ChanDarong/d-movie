@@ -21,16 +21,11 @@ export default async function MediaDetails({ params, mediaType }: MediaDetailsPr
     const year = movie.releaseDate.slice(0, 4);
     const runtime = movie.runtime ? `${Math.floor(movie.runtime / 60)}h ${movie.runtime % 60}m` : "";
     // Server 1 (movies): aggregator that picks a working host per title — needs both ids, bare /mv/tt 404s
-    const playerSources: string[] = mediaType === "tv"
-        ? [
-            // https://0123movie.space/pl/84958/2/6/
-            `https://0123movie.space/pl/${movie.id}/1/1/`,
-            `https://vidlink.pro/tv/${movie.id}/1/1?autoplay=false`,
-        ]
-        : [
-            ...(movie.imdbId ? [`https://0123movie.space/mv/${movie.imdbId}/${movie.id}`] : []),
-            `https://vidlink.pro/movie/${movie.id}?autoplay=false`,
-        ];
+    // TV sources are built inside <Player> from the selected season/episode (/pl/{id}/{s}/{e}/)
+    const playerSources: string[] = [
+        ...(movie.imdbId ? [`https://0123movie.space/mv/${movie.imdbId}/${movie.id}`] : []),
+        `https://vidlink.pro/movie/${movie.id}?autoplay=false`,
+    ];
 
     return (
         <div className="relative bg-black">
@@ -85,8 +80,10 @@ export default async function MediaDetails({ params, mediaType }: MediaDetailsPr
             </section>
 
             <section className="px-4 lg:px-10 xl:px-20 pt-10 md:pt-20 lg:pt-30 pb-10 relative z-2">
-                <div className="flex flex-col justify-end h-[300px] sm:h-[400px] md:h-[500px] lg:h-[500px] xl:h-[700px] relative">
-                    <Player sources={movie.id ? playerSources : []} title={movie.title} />
+                <div className="relative">
+                    {mediaType === "tv"
+                        ? <Player title={movie.title} tv={{ id: movie.id, seasons: movie.seasons ?? [] }} />
+                        : <Player sources={playerSources} title={movie.title} />}
                 </div>
             </section>
         </div>

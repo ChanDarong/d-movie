@@ -10,6 +10,7 @@ export type Raw = {
   backdrop_path?: string | null;
   release_date?: string;
   first_air_date?: string;
+  genre_ids?: number[];
   vote_average: number;
 };
 
