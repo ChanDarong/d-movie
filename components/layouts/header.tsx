@@ -110,6 +110,7 @@ export default function Header({ className, genres }: { className?: string; genr
                                                 render={
                                                     <Link href={`/movie?genre=${genere.id}`}>{genere.name}</Link>
                                                 } 
+                                                closeOnClick
                                                 className="p-2 hover:bg-white hover:text-red-600"
                                             />
                                         ))}
@@ -139,7 +140,6 @@ export default function Header({ className, genres }: { className?: string; genr
                                     "nav-link",
                                     { "active": pathname === "/tv-shows" }
                                 )}
-                                onClick={() => setOpen(false)}
                             >
                                 TV Shows
                             </NavigationMenuLink>
@@ -190,6 +190,7 @@ export default function Header({ className, genres }: { className?: string; genr
                                                         <Link href={`/movie?genre=${genere.id}`}
                                                             key={genere.id}
                                                             className="p-2 hover:bg-white hover:text-red-600"
+                                                            onClick={() => setOpen(false)}
                                                         >
                                                             {genere.name}
                                                         </Link>

@@ -24,8 +24,9 @@ export default function DynamicTint({ src, fallback = "#431407" }: { src: string
                     root.style.setProperty("--tint", `#${[r, g, b].map((v) => v.toString(16).padStart(2, "0")).join("")}`);
                 }
             })
-            .catch(() => {
+            .catch((err) => {
                 // CORS/load failure: keep the fallback tint.
+                console.warn("dynamic-tint: palette extraction failed for", src, err);
                 root.style.setProperty("--tint", fallback);
             });
         return () => {

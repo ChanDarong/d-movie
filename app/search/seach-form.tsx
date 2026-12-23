@@ -34,6 +34,7 @@ export default function SearchForm() {
     useEffect(() => () => clearTimeout(timerRef.current! ?? undefined), []);
 
     const onChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+        e.preventDefault();
         const v = e.target.value;
         setValue(v);
         clearTimeout(timerRef.current! ?? undefined);
@@ -43,9 +44,18 @@ export default function SearchForm() {
         }, 300);
     };
 
-    
+    const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+        e.preventDefault();
+        // Flush the debounced query so the keyboard "search" key never races the 300ms timer,
+        // then blur so the mobile keyboard actually closes.
+        clearTimeout(timerRef.current! ?? undefined);
+        lastPushedRef.current = value;
+        router.replace(value ? `/search?query=${encodeURIComponent(value)}` : "/search", { scroll: false });
+        inputRef.current?.blur();
+    };
+
     return (
-        <form onSubmit={(e) => e.preventDefault()} className="flex justify-center">
+        <form onSubmit={onSubmit} className="flex justify-center">
             <input
                 type="search"
                 value={value} 

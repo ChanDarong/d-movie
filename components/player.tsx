@@ -49,7 +49,7 @@ export default function Player({
 
   return (
     <div className="flex flex-col w-full">
-      <div className="h-[300px] sm:h-[400px] md:h-[500px] lg:h-[500px] xl:h-[700px] flex flex-col">
+      <div className="h-[400px] sm:h-[500px] md:h-[600px] lg:h-[600px] xl:h-[800px] flex flex-col">
         <div className="flex-1 min-h-0 relative">
           <iframe
             ref={ref}
@@ -62,22 +62,24 @@ export default function Player({
           />
         </div>
 
-        <h3 className="text-lg font-bold text-white my-3">If curret server is not working, try another</h3>
-          {activeSources.length > 1 && (
-            <div className="flex gap-1.5 mb-5 shrink-0">
-              {activeSources.map((_, i) => (
-                <button
-                  key={i}
-                  onClick={() => setActive(i)}
-                  className={i === active
-                    ? "cursor-pointer px-2.5 py-1 font-semibold bg-white text-black"
-                    : "cursor-pointer px-2.5 py-1 font-semibold bg-black/70 text-white hover:bg-black"}
-                >
-                  Server {i + 1}
-                </button>
-              ))}
-            </div>
-          )}
+        <div className="mt-5 text-white bg-black/40 rounded-lg p-4 flex flex-col gap-1 max-h-96 overflow-y-auto">
+          <h3 className="font-bold text-white my-3 text-center">If curret server is not working, try another</h3>
+            {activeSources.length > 1 && (
+              <div className="flex justify-center gap-1.5 mb-5 shrink-0">
+                {activeSources.map((_, i) => (
+                  <button
+                    key={i}
+                    onClick={() => setActive(i)}
+                    className={i === active
+                      ? "cursor-pointer px-2.5 py-1 font-semibold bg-white text-black"
+                      : "cursor-pointer px-2.5 py-1 font-semibold bg-white/10 text-white hover:bg-black"}
+                  >
+                    Server {i + 1}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
         </div>
       {tv && tv.seasons.length > 0 && (
         <div className="mt-5 text-white bg-black/40 rounded-lg p-4 flex flex-col gap-1 max-h-96 overflow-y-auto">

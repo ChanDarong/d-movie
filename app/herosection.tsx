@@ -4,6 +4,7 @@ import { Icon } from "@iconify/react";
 // import { useState } from "react";
 import clsx from "clsx";
 import Header from "../components/layouts/header";
+import Link from "next/link";
 
 import {
   CarouselContent,
@@ -29,13 +30,14 @@ export default async function HeroSection() {
                 >
                     <CarouselContent className="h-full ml-0">
                         {nowPlayingMovies.map((movie) => (
-                            <CarouselItem className="h-full pl-0" key={movie.id}>
+                            <CarouselItem className="relative h-full pl-0" key={movie.id}>
                                 <Image 
                                     src={movie.backdropUrl} 
                                     alt="Home Banner" 
                                     width={1920}
                                     height={1080}
                                     priority
+                                    unoptimized
                                     className="h-full w-full object-cover bg-center contrast-70"
                                 />
                                 {/* <div className="absolute inset-0 bg-[#E50914]/25 mix-blend-multiply pointer-events-none z-2 "></div> */}
@@ -49,12 +51,12 @@ export default async function HeroSection() {
                                         <h2 className="text-[clamp(2rem,4vw,4rem)] leading-none font-bold font-plus-jakarta-sans">{movie.title}</h2>
                                         <span className="text-xs uppercase tracking-widest">{movie.genres.slice(0, 2).join(" · ")} · {movie.releaseDate.slice(0, 4)}</span>
                                     </div>
-                                    <div className="flex gap-4 justify-between items-center justify-self-end">
+                                    <Link href={`/movie/${movie.id}`} className="flex gap-4 justify-between items-center justify-self-end">
                                         <div className="p-4 bg-white rounded-full">
                                             <Icon icon="bx:play" height="1em" className="text-black" />
                                         </div>
-                                        <span className="hidden md:inline-block uppercase text-sm tracking-widest">Watch trailer</span>
-                                    </div>
+                                        <span className="hidden md:inline-block uppercase text-sm tracking-widest">Watch</span>
+                                    </Link>
                                     <div className="hidden relative md:flex flex-col gap-2 justify-self-end items-end">
                                         <h2 className="text-4xl font-bold font-plus-jakarta-sans">{movie.rating}</h2>
                                         <span className="tracking-widest uppercase text-xs">Audience score</span>

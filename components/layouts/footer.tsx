@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function Footer() {
     return (
         <footer className="bg-red-600 text-white py-6 px-4 md:px-10 lg:px-20">
@@ -10,8 +12,8 @@ export default function Footer() {
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mt-6 text-xs">
                 <span className="py-2">© 2026 D,Plex</span>
                 <div className="flex gap-4 uppercase tracking-widest py-2">
-                    <a href="#" className="hover:underline">About</a>
-                    <a href="#" className="hover:underline">Terms of service</a>
+                    <Link href="/about" className="hover:underline">About</Link>
+                    <Link href="/terms" className="hover:underline">Terms of service</Link>
                 </div>
             </div>
         </footer>
