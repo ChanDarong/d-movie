@@ -26,7 +26,7 @@ type MovieItem = {
 };
 
 export const posterUrl = (path: string | null) => (path ? `https://image.tmdb.org/t/p/w440_and_h660_face${path}` : "");
-export const backdropUrl = (path: string | null) => (path ? `https://image.tmdb.org/t/p/w1920_and_h1080_face${path}` : "");
+export const backdropUrl = (path: string | null) => (path ? `https://image.tmdb.org/t/p/w1066_and_h600_face${path}` : "");
 
 export function toMovie(raw: Raw): MovieItem {
   return {
