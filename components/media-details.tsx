@@ -12,7 +12,8 @@ type MediaDetailsProps = {
 
 export default async function MediaDetails({ params, mediaType }: MediaDetailsProps) {
     const { slug } = await params;
-    const id = Number(slug);
+    // slug format is `${id}-${slugify(title)}` (e.g. "299534-avengers-infinity-war"); bare id still accepted
+    const id = Number(slug.match(/^\d+/)?.[0]);
     const movie: MovieDetails | null = Number.isInteger(id)
         ? mediaType === "tv" ? await getTVShowDetails(id) : await getMovieDetails(id)
         : null;

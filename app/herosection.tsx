@@ -13,6 +13,7 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel"
 import HeroCarousel from "../components/hero-carousel";
+import { mediaHref } from "@/lib/utils";
 import { getNowPlayingMovies } from "@/lib/movie";
 
 export default async function HeroSection() {
@@ -51,7 +52,7 @@ export default async function HeroSection() {
                                         <h2 className="text-[clamp(2rem,4vw,4rem)] leading-none font-bold font-plus-jakarta-sans">{movie.title}</h2>
                                         <span className="text-xs uppercase tracking-widest">{movie.genres.slice(0, 2).join(" · ")} · {movie.releaseDate.slice(0, 4)}</span>
                                     </div>
-                                    <Link href={`/movie/${movie.id}`} className="flex gap-4 justify-between items-center justify-self-end">
+                                    <Link href={mediaHref("/movie", movie)} className="flex gap-4 justify-between items-center justify-self-end">
                                         <div className="p-4 bg-white rounded-full">
                                             <Icon icon="bx:play" height="1em" className="text-black" />
                                         </div>

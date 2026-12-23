@@ -4,6 +4,7 @@ import Image from "next/image";
 import { Icon } from "@iconify/react";
 import type { Movie } from "@/lib/movie";
 import Link from "next/link";
+import { mediaHref } from "@/lib/utils";
 
 type MovieCardProps = {
     movie: Movie;
@@ -12,7 +13,7 @@ type MovieCardProps = {
 
 export default function MovieCard({movie, basePath = "/movie"}: MovieCardProps) {
     return (<>
-        <Link href={`${basePath}/${movie.id}`} className="flex flex-col gap-4">
+        <Link href={mediaHref(basePath, movie)} className="flex flex-col gap-4">
             <div className="relative group overflow-hidden">
                 <Image
                     src={movie.posterUrl}
