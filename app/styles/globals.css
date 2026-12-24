@@ -40,7 +40,7 @@
 
 :root {
   --font-plus-jakarta-sans: "Plus Jakarta Sans", sans-serif;
-  --tint: #431407;
+  --tint: #212121;
   /* --background: oklch(1 0 0); */
   --background: #f2f0ea;
   --foreground: oklch(0.145 0 0);
