@@ -37,7 +37,8 @@ export const metadata: Metadata = {
     follow: true,
     googleBot: { "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
   },
-  icons: { icon: "/favicon.ico" },
+  icons: { icon: "/favicon.ico", apple: "/brand/apple-touch-icon.png" },
+  manifest: "/brand/site.webmanifest",
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
