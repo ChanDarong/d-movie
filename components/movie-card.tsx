@@ -9,11 +9,12 @@ import { mediaHref } from "@/lib/utils";
 type MovieCardProps = {
     movie: Movie;
     basePath?: string;
+    className?: string;
 };
 
-export default function MovieCard({movie, basePath = "/movie"}: MovieCardProps) {
+export default function MovieCard({movie, basePath = "/movie", className = ""}: MovieCardProps) {
     return (<>
-        <Link href={mediaHref(basePath, movie)} className="flex flex-col gap-4">
+        <Link href={mediaHref(basePath, movie)} className={`flex flex-col gap-4 ${className}`}>
             <div className="relative group overflow-hidden">
                 <Image
                     src={movie.posterUrl}
