@@ -8,12 +8,19 @@ import { Vibrant } from "node-vibrant/browser";
 // vary per movie or bundle size matters.
 // Extracts the dominant dark color from an image and publishes it as the
 // --tint CSS variable on <html>, so static CSS can tint itself to match.
+// image.tmdb.org sends no Access-Control-Allow-Origin and a ~370-day
+// cache-control, so one header-less copy poisons the browser cache and every
+// later CORS-mode fetch fails until a hard reload. Fetch through the
+// same-origin next/image optimizer instead; server fetches TMDB without CORS.
+const optimizerUrl = (src: string) =>
+    src.startsWith("/") ? src : `/_next/image?url=${encodeURIComponent(src)}&w=640&q=75`;
+
 export default function DynamicTint({ src, fallback = "#431407" }: { src: string; fallback?: string }) {
     useEffect(() => {
         if (!src) return;
         const root = document.documentElement;
         let cancelled = false;
-        Vibrant.from(src)
+        Vibrant.from(optimizerUrl(src))
             .getPalette()
             .then((palette) => {
                 if (cancelled) return;
