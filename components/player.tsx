@@ -84,7 +84,7 @@ export default function Player({
       {tv && tv.seasons.length > 0 && (
         <div className="mt-5 text-white bg-black/40 rounded-lg p-4 flex flex-col gap-1">
           {tv.seasons.map((s) => (
-            <Collapsible key={s.number} defaultOpen={s.number === initialSeason}>
+            <Collapsible key={s.number} defaultOpen={s.number === initialSeason} className="border-b border-white/10 last:border-b-0">
               <CollapsibleTrigger className="text-lg font-bold py-2 hover:text-neutral-300 w-full text-left">
                 {s.name} ({s.episodeCount} episodes)
               </CollapsibleTrigger>
