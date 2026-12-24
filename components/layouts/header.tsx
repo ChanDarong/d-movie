@@ -160,6 +160,33 @@ export default function Header({ className, genres }: { className?: string; genr
                                             Home
                                         </Link>
                                     </div>
+                                    <div className="text-start text-5xl tracking-wide font-plus-jakarta-sans border-b border-white/50 mb-0">
+                                        <Link
+                                            href="/movie"
+                                            onClick={() => setOpen(false)}
+                                            className="block py-7 w-full"
+                                        >
+                                            Movies
+                                        </Link>
+                                    </div>
+                                    <div className="text-start text-5xl tracking-wide font-plus-jakarta-sans border-b border-white/50 mb-0">
+                                        <Link
+                                            href="/tv-shows"
+                                            onClick={() => setOpen(false)}
+                                            className="block py-7 w-full"
+                                        >
+                                            TV Series
+                                        </Link>
+                                    </div>
+                                    <div className="text-start text-5xl tracking-wide font-plus-jakarta-sans border-b border-white/50 mb-0">
+                                        <Link
+                                            href="/animation"
+                                            onClick={() => setOpen(false)}
+                                            className="block py-7 w-full"
+                                        >
+                                            Animation
+                                        </Link>
+                                    </div>
                                     <Collapsible className="text-start border-b border-white/50 mb-0 py-7">
                                         <CollapsibleTrigger>
                                             <div className="block w-full text-5xl tracking-wide font-plus-jakarta-sans">Genre</div>
@@ -183,49 +210,11 @@ export default function Header({ className, genres }: { className?: string; genr
                                     {/* <div className="text-start text-5xl tracking-wide font-plus-jakarta-sans border-b border-white/50 mb-0">
                                         <Link href="/genre" className="block py-7 w-full">Genre</Link>
                                     </div> */}
-                                    <div className="text-start text-5xl tracking-wide font-plus-jakarta-sans border-b border-white/50 mb-0">
-                                        <Link
-                                            href="/movie"
-                                            onClick={() => setOpen(false)}
-                                            className="block py-7 w-full"
-                                        >
-                                            Movies
-                                        </Link>
-                                    </div>
-                                    <div className="text-start text-5xl tracking-wide font-plus-jakarta-sans border-b border-white/50 mb-0">
-                                        <Link
-                                            href="/tv-shows"
-                                            onClick={() => setOpen(false)}
-                                            className="block py-7 w-full"
-                                        >
-                                            TV Series
-                                        </Link>
-                                    </div>
+
                                 </nav> 
                             </div>
                         </DrawerContent>
                     </Drawer>
-                    {/* <button className="cursor-pointer list-none relative z-10" onClick={toggleMenu}>
-                        <div className="flex flex-col items-end space-y-2">
-                            <div className="w-6 h-[1px] bg-white"></div>
-                            <div className="w-4 h-[1px] bg-white"></div>
-                        </div>
-                    </button>
-                    <div 
-                        className={clsx(
-                            'absolute top-0 right-0 h-screen w-[70vw] bg-red-600 shadow-md px-4 pt-16 z-9',
-                            {
-                                'hidden': !menuOpened
-                            }
-                        )}
-                    >
-                        <ul className="top-24 flex flex-col space-y-4 text-center">
-                            <li><a href="/">Home</a></li>
-                            <li><a href="/genre">Genre</a></li>
-                            <li><a href="/movies">Movies</a></li>
-                            <li><a href="/tv-shows">TV Series</a></li>
-                        </ul>
-                    </div> */}
                 </div>
             </div>
         </header>
