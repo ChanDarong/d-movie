@@ -92,9 +92,14 @@ export async function getGenres(kind: "movie" | "tv" = "movie"): Promise<Genre[]
 }
 
 // /search/multi also returns people — dropped; only movies and TV shows surface
-export async function searchMovies(query: string): Promise<Movie[]> {
+export async function searchMovies(query: string, type: string): Promise<Movie[]> {
   const data = await tmdb<ListResponse<Raw>>("/search/multi", { query, include_adult: "false" });
-  return data.results.filter((raw) => raw.media_type === "movie" || raw.media_type === "tv").map(toMovie);
+  return data.results.filter((raw) => {
+    if (type === "all") {
+      return raw.media_type === "movie" || raw.media_type === "tv";
+    }
+    return raw.media_type === type;
+  }).map(toMovie);
 }
 
 // ponytail: no certification (PG-13 etc.) — needs the /release_dates append when wanted

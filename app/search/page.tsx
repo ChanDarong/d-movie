@@ -3,6 +3,7 @@ import SearchForm from "@/app/search/seach-form";
 import { Suspense } from "react";
 import SearchResult from "./search-result";
 import SearchContent from "./search-content";
+import Loading from "../movie/loading";
 
 
 export const metadata: Metadata = {
@@ -14,11 +15,6 @@ export const metadata: Metadata = {
 type SearchProps = {
     searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 };
-
-// simple fallback
-function SearchFallback() {
-    return <div className="px-4 lg:px-10 xl:px-20 py-5 h-96 animate-pulse bg-neutral-900" />;
-}
 
 export default async function SearchPage({ searchParams }: SearchProps) {
 
@@ -34,7 +30,7 @@ export default async function SearchPage({ searchParams }: SearchProps) {
                 </div>
             </section>
 
-            <Suspense fallback={<SearchFallback />}>
+            <Suspense fallback={<Loading />}>
                 <SearchContent searchParams={searchParams} />
             </Suspense>
         </div>

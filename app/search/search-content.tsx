@@ -9,6 +9,7 @@ type SearchProps = {
 export default async function SearchContent({ searchParams }: SearchProps) {
     const params = await searchParams;
     const query = typeof params.query === "string" ? params.query : "";
+    const type = typeof params.type === "string" ? params.type : "all";
     const genre = typeof params.genre === "string" ? Number(params.genre) || undefined : undefined;
 
     if (!query) {
@@ -19,7 +20,7 @@ export default async function SearchContent({ searchParams }: SearchProps) {
         // keyed by query: each new query remounts the boundary, so the skeleton
         // shows instead of React keeping the old results during the transition
         <Suspense key={query} fallback={<SearchResultSkeleton />}>
-            <SearchResult query={query} />
+            <SearchResult query={query} type={type} />
         </Suspense>
     );
 }

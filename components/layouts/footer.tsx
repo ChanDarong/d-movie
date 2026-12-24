@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export default function Footer() {
     return (
-        <footer className="bg-red-600 text-white py-6 px-4 md:px-10 lg:px-20">
+        <footer className="mt-auto bg-red-600 text-white py-6 px-4 md:px-10 lg:px-20">
             <div className="text-[12vw] uppercase font-plus-jakarta-sans font-bold">
                 DH
                 <span className="text-black">,</span>
