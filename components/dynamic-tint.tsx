@@ -15,7 +15,7 @@ import { Vibrant } from "node-vibrant/browser";
 const optimizerUrl = (src: string) =>
     src.startsWith("/") ? src : `/_next/image?url=${encodeURIComponent(src)}&w=640&q=75`;
 
-export default function DynamicTint({ src, fallback = "#431407" }: { src: string; fallback?: string }) {
+export default function DynamicTint({ src, fallback = "#212121" }: { src: string; fallback?: string }) {
     useEffect(() => {
         if (!src) return;
         const root = document.documentElement;
