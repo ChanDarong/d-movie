@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     type: "website",
     siteName: SITE_NAME,
     locale: "en_US",
-    images: [{ url: "/homepagebanner.jpg", width: 2000, height: 1125 }],
+    images: [{ url: "/dhplix_collage_16x9.jpg", width: 2000, height: 1125 }],
   },
   twitter: { card: "summary_large_image" },
   robots: {
