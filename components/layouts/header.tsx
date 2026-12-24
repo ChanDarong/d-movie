@@ -101,7 +101,7 @@ export default function Header({ className, genres }: { className?: string; genr
                             <NavigationMenuTrigger className="nav-link uppercase tracking-widest textrsm">
                                 Genre
                             </NavigationMenuTrigger>
-                            <NavigationMenuContent className="bg-red-600 text-white rounded-lg">
+                            <NavigationMenuContent className="bg-red-700 text-white rounded-lg">
                                 <ul>
                                     <li className="grid grid-cols-4 gap-2 p-4">
                                         {genres.map((genere) => (
@@ -164,7 +164,7 @@ export default function Header({ className, genres }: { className?: string; genr
                                 </div>
                             </div>
                         </DrawerTrigger>
-                        <DrawerContent className="h-screen w-screen bg-red-600 text-white data-[swipe-direction=right]:border-l-0 data-[swipe-direction=right]:rounded-none">
+                        <DrawerContent className="h-screen w-screen bg-red-700 text-white data-[swipe-direction=right]:border-l-0 data-[swipe-direction=right]:rounded-none">
                             <DrawerHeader className="flex justify-end">
                                 <DrawerClose className="text-end uppercase text-xs tracking-widest">Cancel</DrawerClose>
                             </DrawerHeader>

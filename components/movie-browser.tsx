@@ -15,7 +15,7 @@ export default async function MovieBrowser({ genre, basePath = "/movie", kind = 
                     <Link href={basePath} className={clsx(
                         "px-4 py-2  text-white rounded-full text-sm font-semibold cursor-pointer text-nowrap",
                         {
-                            "bg-red-600": !genre,
+                            "bg-red-700": !genre,
                             "bg-neutral-800": genre,
                         }
                     )}>
@@ -25,7 +25,7 @@ export default async function MovieBrowser({ genre, basePath = "/movie", kind = 
                         <Link href={`${basePath}?genre=${g.id}`} key={g.id} className={clsx(
                             "px-4 py-2 text-white rounded-full text-sm font-semibold cursor-pointer text-nowrap",
                             {
-                                "bg-red-600": g.id === genre,
+                                "bg-red-700": g.id === genre,
                                 "bg-neutral-800": g.id !== genre,
                             }
                         )}>

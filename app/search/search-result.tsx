@@ -55,7 +55,7 @@ export default async function SearchResult({ query, type }: SearchResultProps) {
                     <Link href={`/search?query=${query}&type=all`} className={clsx(
                         "px-4 py-2  text-white rounded-full text-sm font-semibold cursor-pointer text-nowrap",
                         {
-                            "bg-red-600": !type || type === "all",
+                            "bg-red-700": !type || type === "all",
                             "bg-neutral-800": type !== "all",
                         }
                     )}>
@@ -65,7 +65,7 @@ export default async function SearchResult({ query, type }: SearchResultProps) {
                         <Link href={`/search?query=${query}&type=${t}`} key={t} className={clsx(
                             "px-4 py-2 text-white rounded-full text-sm font-semibold cursor-pointer text-nowrap",
                             {
-                                "bg-red-600": t === type,
+                                "bg-red-700": t === type,
                                 "bg-neutral-800": t !== type,
                             }
                         )}>
