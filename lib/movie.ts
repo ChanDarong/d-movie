@@ -46,7 +46,7 @@ export type MovieDetails = {
 
 export async function getTrendingMovies(): Promise<Movie[]> {
   const data = await tmdb<ListResponse<Raw>>("/trending/movie/week");
-  return withRuntime(data.results.map(toMovie));
+  return withRuntime(data.results.map((raw) => toMovie(raw, "movie")));
 }
 
 export async function getNowPlayingMovies(): Promise<Banner[]> {
@@ -83,10 +83,13 @@ export async function getMovies(page = 1, genre?: number): Promise<Movie[]> {
     "vote_count.gte": "20",
     ...(genre ? { with_genres: String(genre) } : {}),
   });
-  return withRuntime(data.results.map(toMovie));
+  return withRuntime(data.results.map((raw) => toMovie(raw, "movie")));
 }
 
-export async function getGenres(kind: "movie" | "tv" = "movie"): Promise<Genre[]> {
+export async function getGenres(kind: "all" | "movie" | "tv" = "movie"): Promise<Genre[]> {
+  if (kind === "all") {
+    return [];
+  }
   const data = await tmdb<{ genres: Genre[] }>(`/genre/${kind}/list`);
   return data.genres;
 }
@@ -99,7 +102,7 @@ export async function searchMovies(query: string, type: string): Promise<Movie[]
       return raw.media_type === "movie" || raw.media_type === "tv";
     }
     return raw.media_type === type;
-  }).map(toMovie);
+  }).map((raw) => toMovie(raw));
 }
 
 // ponytail: no certification (PG-13 etc.) — needs the /release_dates append when wanted

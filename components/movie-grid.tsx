@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Skeleton } from "@/components/ui/skeleton";
 import MovieCard from "@/components/movie-card";
 import type { Movie } from "@/lib/movie";
+import { Icon } from "@iconify/react";
 
 const PAGE_SIZE = 20;
 
@@ -61,7 +62,11 @@ export default function MovieGrid({ initialMovies, genre, endpoint = "/api/movie
                 ))}
             </div>
             <div ref={sentinelRef} className="h-10 flex justify-center items-center">
-                {loading && <span className="text-sm text-neutral-400">Loading…</span>}
+                {loading &&
+                    <span className="text-sm text-neutral-400">
+                        <Icon icon="line-md:loading-twotone-loop" height="48px" />
+                    </span>
+                }
             </div>
         </>
     );

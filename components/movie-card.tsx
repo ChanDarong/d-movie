@@ -39,6 +39,8 @@ export default function MovieCard({movie, basePath = "/movie", className = ""}: 
                             {movie.runtime >= 60 ? `${Math.floor(movie.runtime / 60)}h ${movie.runtime % 60}m` : `${movie.runtime}m`}
                         </>
                     ) : null}
+                    <span className="mx-1">·</span>
+                    {movie.mediaType === "tv" ? "TV Series" : "Movie"}
                 </p>
             </div>
         </Link>

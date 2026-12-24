@@ -17,7 +17,7 @@ async function withRuntime(shows: Movie[]): Promise<Movie[]> {
 
 export async function getTrendingTVShows(): Promise<Movie[]> {
     const data = await tmdb<ListResponse<Raw>>("/trending/tv/week");
-    return withRuntime(data.results.map(toMovie));
+    return withRuntime(data.results.map((raw) => toMovie(raw, "tv")));
 }
 
 // ponytail: fixed sort — wire sort/genre params when the pills become functional
@@ -28,7 +28,7 @@ export async function getTVShows(page = 1, genre?: number): Promise<Movie[]> {
         "vote_count.gte": "20",
         ...(genre ? { with_genres: String(genre) } : {}),
     });
-    return withRuntime(data.results.map(toMovie));
+    return withRuntime(data.results.map((raw) => toMovie(raw, "tv")));
 }
 
 // ponytail: first-episode runtime only — per-episode times arrive with a season/episode picker

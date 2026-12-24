@@ -50,38 +50,6 @@ export default function Header({ className, genres }: { className?: string; genr
                 </p>
             </Link>
             <nav className="flex items-center">
-                {/* <div className="hidden md:block">
-                    <ul className="flex gap-10 uppercase tracking-widest text-sm">
-                        <li className="group py-3">
-                            <Link href="/" className={clsx(
-                                    "nav-link",
-                                    { "active": pathname === "/" }
-                                )}
-                            >
-                                Home
-                            </Link>
-                        </li>
-                        <li className="relative group py-3">
-                            <Link href="/genre" className="nav-link">Genre</Link>
-                            <div className="absolute top-10 left-0 bg-red-600 shadow-md px-4 py-6 z-10 hidden group-hover:block">
-                                <h2>Choose Genre</h2>
-                                <div className="grid grid-cols-4">
-                                    <div><Link href="/genre/action">Action</Link></div>
-                                    <div><Link href="/genre/comedy">Comedy</Link></div>
-                                    <div><Link href="/genre/drama">Drama</Link></div>
-                                    <div><Link href="/genre/horror">Horror</Link></div>
-                                </div>
-                            </div>
-                        </li>
-                        <li className="group py-3">
-                            <Link href="/movies" className="nav-link">Movies</Link>
-                        </li>
-                        <li className="group py-3">
-                            <Link href="/tv-shows" className="nav-link">TV Series</Link>
-                        </li>
-                    </ul>
-                </div> */}
-
                 <NavigationMenu className="hidden md:flex">
                     <NavigationMenuList className="gap-10 uppercase tracking-widest text-sm">
                         <NavigationMenuItem>
@@ -96,27 +64,6 @@ export default function Header({ className, genres }: { className?: string; genr
                             >
                                 Home
                             </NavigationMenuLink>
-                        </NavigationMenuItem>
-                        <NavigationMenuItem>
-                            <NavigationMenuTrigger className="nav-link uppercase tracking-widest textrsm">
-                                Genre
-                            </NavigationMenuTrigger>
-                            <NavigationMenuContent className="bg-red-700 text-white rounded-lg">
-                                <ul>
-                                    <li className="grid grid-cols-4 gap-2 p-4">
-                                        {genres.map((genere) => (
-                                            <NavigationMenuLink 
-                                                key={genere.id} 
-                                                render={
-                                                    <Link href={`/movie?genre=${genere.id}`}>{genere.name}</Link>
-                                                } 
-                                                closeOnClick
-                                                className="p-2 hover:bg-white hover:text-red-600"
-                                            />
-                                        ))}
-                                    </li>
-                                </ul>
-                            </NavigationMenuContent>
                         </NavigationMenuItem>
                         <NavigationMenuItem>
                             <NavigationMenuLink 
@@ -143,6 +90,40 @@ export default function Header({ className, genres }: { className?: string; genr
                             >
                                 TV Series
                             </NavigationMenuLink>
+                        </NavigationMenuItem>
+                        <NavigationMenuItem>
+                            <NavigationMenuLink
+                                render={
+                                    <Link href="/animation">Animation</Link>
+                                }
+                                className={clsx(
+                                    "nav-link",
+                                    { "active": pathname === "/animation" }
+                                )}
+                            >
+                                Animation
+                            </NavigationMenuLink>
+                        </NavigationMenuItem>
+                        <NavigationMenuItem>
+                            <NavigationMenuTrigger className="nav-link uppercase tracking-widest textrsm">
+                                Genre
+                            </NavigationMenuTrigger>
+                            <NavigationMenuContent className="bg-red-700 text-white rounded-lg">
+                                <ul>
+                                    <li className="grid grid-cols-4 gap-2 p-4">
+                                        {genres.map((genere) => (
+                                            <NavigationMenuLink 
+                                                key={genere.id} 
+                                                render={
+                                                    <Link href={`/movie?genre=${genere.id}`}>{genere.name}</Link>
+                                                } 
+                                                closeOnClick
+                                                className="p-2 hover:bg-white hover:text-red-600"
+                                            />
+                                        ))}
+                                    </li>
+                                </ul>
+                            </NavigationMenuContent>
                         </NavigationMenuItem>
 
                     </NavigationMenuList>

@@ -29,14 +29,15 @@ type MovieItem = {
 export const posterUrl = (path: string | null) => (path ? `https://image.tmdb.org/t/p/w440_and_h660_face${path}` : "");
 export const backdropUrl = (path: string | null) => (path ? `https://image.tmdb.org/t/p/w1066_and_h600_face${path}` : "");
 
-export function toMovie(raw: Raw): MovieItem {
+export function toMovie(raw: Raw, type?: "movie" | "tv"): MovieItem {
   return {
     id: raw.id,
     title: raw.title ?? raw.name ?? "Untitled",
     posterUrl: posterUrl(raw.poster_path),
     releaseDate: raw.release_date ?? raw.first_air_date ?? "",
     rating: raw.vote_average,
-    mediaType: raw.media_type === "tv" ? "tv" : "movie",
+    // list endpoints (/discover, /trending/{kind}) omit media_type — caller pins it
+    mediaType: type ?? (raw.media_type === "tv" ? "tv" : "movie"),
   };
 }
 

@@ -35,16 +35,42 @@ export default async function SearchResult({ query, type }: SearchResultProps) {
 
     if (movies.length === 0) {
         return (
-            <section className="px-4 lg:px-10 xl:px-20 pt-7 pb-10 md:pt-10 md:pb-15 lg:pt-15 lg:pb-20">
-                <h3 className="text-4xl font-bold mb-5">Not Found</h3>
-                <p className="text-neutral-600">No results for &ldquo;{query}&rdquo;</p>
-                <p className="text-neutral-600">
-                    <span>You may correct your word or find latest movies </span> 
-                    <Link href="/movie" className="text-red-500 underline">
-                        here
-                    </Link>
-                </p>
-            </section>
+            <>
+                <section className="px-4 lg:px-10 xl:px-20 pt-5">
+                    <div className="flex gap-2 overflow-auto py-2 no-scrollbar">
+                        <Link href={`/search?query=${query}&type=all`} className={clsx(
+                            "px-4 py-2  text-white rounded-full text-sm font-semibold cursor-pointer text-nowrap",
+                            {
+                                "bg-red-700": !type || type === "all",
+                                "bg-neutral-800": type !== "all",
+                            }
+                        )}>
+                            All
+                        </Link>
+                        {types.map((t) => (
+                            <Link href={`/search?query=${query}&type=${t}`} key={t} className={clsx(
+                                "px-4 py-2 text-white rounded-full text-sm font-semibold cursor-pointer text-nowrap",
+                                {
+                                    "bg-red-700": t === type,
+                                    "bg-neutral-800": t !== type,
+                                }
+                            )}>
+                                {t === "movie" ? "Movies" : "TV Series"}
+                            </Link>
+                        ))}
+                    </div>
+                </section>
+                <section className="px-4 lg:px-10 xl:px-20 pt-7 pb-10 md:pt-10 md:pb-15 lg:pt-15 lg:pb-20">
+                    <h3 className="text-4xl font-bold mb-5">Not Found</h3>
+                    <p className="text-neutral-600">No results for &ldquo;{query}&rdquo;</p>
+                    <p className="text-neutral-600">
+                        <span>You may correct your word or find latest movies </span> 
+                        <Link href="/movie" className="text-red-500 underline">
+                            here
+                        </Link>
+                    </p>
+                </section>
+            </>
         );
     }
 
