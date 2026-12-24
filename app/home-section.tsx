@@ -35,7 +35,7 @@ export default function HomeSection({ type, datas }: HomeSectionProps) {
           </div>
           <div className="flex flex-nowrap gap-6 overflow-auto">
             {datas.map((data) => (
-              <MovieCard key={data.id} movie={data} className="w-[clamp(150px,15vw,250px)] flex-shrink-0" />
+              <MovieCard key={data.id} movie={data} className="w-[clamp(170px,50vw,250px)] flex-shrink-0" />
             ))}
             <SeeAllLink href={seeAll} />
           </div>
