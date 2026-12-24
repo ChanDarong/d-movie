@@ -6,6 +6,7 @@ import { getTrendingTVShows } from "@/lib/tv";
 import { SITE_NAME, SITE_URL } from "@/lib/seo";
 import Header from "../components/layouts/header";
 import Link from "next/link";
+import SeeAllLink from "./see-all";
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -51,6 +52,7 @@ export default async function Home() {
             {trendingMovies.map((movie) => (
               <MovieCard key={movie.id} movie={movie} />
             ))}
+            <SeeAllLink href="/movie" />
           </div>
         </section>
 
@@ -68,6 +70,7 @@ export default async function Home() {
             {trendingTVShows.map((tv) => (
               <MovieCard key={tv.id} movie={tv} basePath="/tv-shows" />
             ))}
+            <SeeAllLink href="/tv-shows" />
           </div>
         </section>
       </section>

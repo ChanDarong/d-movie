@@ -164,11 +164,11 @@ export default function Header({ className, genres }: { className?: string; genr
                                 </div>
                             </div>
                         </DrawerTrigger>
-                        <DrawerContent className="h-screen w-screen bg-red-600 text-white">
+                        <DrawerContent className="h-screen w-screen bg-red-600 text-white data-[swipe-direction=right]:border-l-0 data-[swipe-direction=right]:rounded-none">
                             <DrawerHeader className="flex justify-end">
                                 <DrawerClose className="text-end uppercase text-xs tracking-widest">Cancel</DrawerClose>
                             </DrawerHeader>
-                            <div className="h-full flex flex-col justify-center p-10 overflow-y-auto">
+                            <div className="h-full flex flex-col justify-center px-10 pb-10 pt-2 overflow-y-auto">
                                <nav className="top-24 flex flex-col space-y-4 text-center">
                                     <div className="text-start text-5xl tracking-wide font-plus-jakarta-sans border-b border-white/50 mb-0 relative">
                                         <Link 
