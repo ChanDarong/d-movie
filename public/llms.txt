@@ -1,0 +1,16 @@
+# DHPlix
+
+> DHPlix is a free streaming site: watch movies and TV series online, no sign-up needed.
+
+Detail pages live at `/movie/{id}-{slug}` and `/tv-shows/{id}-{slug}` and include title, year, synopsis, genres, runtime, director, rating, and an embedded player.
+
+## Pages
+
+- [Home](https://dhplix.cc/): trending movies and TV series
+- [Movies](https://dhplix.cc/movie/): browse popular movies
+- [TV Shows](https://dhplix.cc/tv-shows/): browse popular TV series
+- [Search](https://dhplix.cc/search/): find movies and shows by title
+- [About](https://dhplix.cc/about/)
+- [Terms](https://dhplix.cc/terms/)
+
+Structured data (schema.org `Movie`/`TVSeries` JSON-LD) is embedded on every detail page; a full URL sitemap is at [sitemap.xml](https://dhplix.cc/sitemap.xml).

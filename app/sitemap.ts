@@ -16,7 +16,7 @@ async function list(path: string, basePath: string): Promise<MetadataRoute.Sitem
     return responses.flatMap((response) =>
         response.results
             .filter((raw) => raw.poster_path)
-            .map((raw) => ({ url: `${SITE_URL}${mediaHref(basePath, toMovie(raw))}`, lastModified: new Date() }))
+            .map((raw) => ({ url: `${SITE_URL}${mediaHref(basePath, toMovie(raw))}` }))
     );
 }
 
@@ -26,7 +26,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
     const staticPages = ["", "/movie", "/tv-shows", "/about", "/terms"].map((path) => ({
         url: `${SITE_URL}${path}`,
-        lastModified: new Date(),
     }));
 
     const [movies, shows] = await Promise.all([
