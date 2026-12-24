@@ -20,7 +20,7 @@ export default async function HeroSection() {
     const nowPlayingMovies = await getNowPlayingMovies();
 
     return (<>
-        <h1 className="sr-only">Watch Movies &amp; TV Shows Online Free on DHPlix</h1>
+        <h1 className="sr-only">Watch Movies &amp; TV Series Online Free on DHPlix</h1>
         <div className="h-[45vh] md:h-screen text-white relative border-b-2">
             <div className="relative h-full">
                 <HeroCarousel 
@@ -60,7 +60,7 @@ export default async function HeroSection() {
                                         <span className="hidden md:inline-block uppercase text-sm tracking-widest">Watch</span>
                                     </Link>
                                     <div className="hidden relative md:flex flex-col gap-2 justify-self-end items-end">
-                                        <h2 className="text-4xl font-bold font-plus-jakarta-sans">{movie.rating}</h2>
+                                        <h2 className="text-4xl font-bold font-plus-jakarta-sans">{movie.rating.toFixed(2)}</h2>
                                         <span className="tracking-widest uppercase text-xs">Audience score</span>
                                     </div>
                                 </div>

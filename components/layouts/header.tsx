@@ -77,7 +77,7 @@ export default function Header({ className, genres }: { className?: string; genr
                             <Link href="/movies" className="nav-link">Movies</Link>
                         </li>
                         <li className="group py-3">
-                            <Link href="/tv-shows" className="nav-link">TV Shows</Link>
+                            <Link href="/tv-shows" className="nav-link">TV Series</Link>
                         </li>
                     </ul>
                 </div> */}
@@ -134,14 +134,14 @@ export default function Header({ className, genres }: { className?: string; genr
                         <NavigationMenuItem>
                             <NavigationMenuLink
                                 render={
-                                    <Link href="/tv-shows">TV Shows</Link>
+                                    <Link href="/tv-shows">TV Series</Link>
                                 }
                                 className={clsx(
                                     "nav-link",
                                     { "active": pathname === "/tv-shows" }
                                 )}
                             >
-                                TV Shows
+                                TV Series
                             </NavigationMenuLink>
                         </NavigationMenuItem>
 
@@ -217,7 +217,7 @@ export default function Header({ className, genres }: { className?: string; genr
                                             onClick={() => setOpen(false)}
                                             className="block py-7 w-full"
                                         >
-                                            TV Shows
+                                            TV Series
                                         </Link>
                                     </div>
                                 </nav> 
@@ -242,7 +242,7 @@ export default function Header({ className, genres }: { className?: string; genr
                             <li><a href="/">Home</a></li>
                             <li><a href="/genre">Genre</a></li>
                             <li><a href="/movies">Movies</a></li>
-                            <li><a href="/tv-shows">TV Shows</a></li>
+                            <li><a href="/tv-shows">TV Series</a></li>
                         </ul>
                     </div> */}
                 </div>

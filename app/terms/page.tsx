@@ -11,13 +11,13 @@ const sections: { title: string; body: React.ReactNode }[] = [
         body: (
             <>
                 <p>
-                    DHPlix is an online platform that allows users to discover movies and TV shows
+                    DHPlix is an online platform that allows users to discover movies and TV series
                     and access video playback through third-party services.
                 </p>
                 <p>
                     We use external APIs and third-party sources to retrieve movie information,
                     images, metadata, and video playback sources. DHPlix does not own, produce, or
-                    claim ownership of any movies, TV shows, images, or other third-party content
+                    claim ownership of any movies, TV series, images, or other third-party content
                     displayed or accessed through our website.
                 </p>
             </>
@@ -28,7 +28,7 @@ const sections: { title: string; body: React.ReactNode }[] = [
         body: (
             <>
                 <p>
-                    All movies, TV shows, posters, images, descriptions, and video content available
+                    All movies, TV series, posters, images, descriptions, and video content available
                     through DHPlix belong to their respective owners and copyright holders.
                 </p>
                 <p>
@@ -49,7 +49,7 @@ const sections: { title: string; body: React.ReactNode }[] = [
             <>
                 <p>
                     DHPlix does not require users to create an account, register, or log in to browse
-                    or watch movies and TV shows.
+                    or watch movies and TV series.
                 </p>
                 <p>We do not ask users to provide personal information to access our services.</p>
                 <p>
@@ -84,7 +84,7 @@ const sections: { title: string; body: React.ReactNode }[] = [
         body: (
             <>
                 <p>
-                    All trademarks, logos, movie titles, TV-show titles, and copyrighted materials
+                    All trademarks, logos, movie titles, TV-series titles, and copyrighted materials
                     belong to their respective owners.
                 </p>
                 <p>DHPlix does not claim ownership of any third-party intellectual property.</p>

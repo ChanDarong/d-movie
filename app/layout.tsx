@@ -20,11 +20,11 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "DHPlix — Watch Free Movies & TV Shows Online in HD",
+    default: "DHPlix — Watch Free Movies & TV Series Online",
     template: `%s | ${SITE_NAME}`,
   },
   description:
-    "Stream free movies and TV shows online in HD on DHPlix. No sign-up needed — watch on your laptop, iPad, phone and more.",
+    "Stream free movies and TV series online on DHPlix. No sign-up needed — watch on your laptop, iPad, phone and more.",
   openGraph: {
     type: "website",
     siteName: SITE_NAME,

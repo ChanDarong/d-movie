@@ -3,8 +3,25 @@ import MovieCard from "../components/movie-card";
 import { Icon } from "@iconify/react";
 import { getTrendingMovies } from "@/lib/movie";
 import { getTrendingTVShows } from "@/lib/tv";
+import { SITE_NAME, SITE_URL } from "@/lib/seo";
 import Header from "../components/layouts/header";
 import Link from "next/link";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: SITE_NAME,
+  url: SITE_URL,
+  description: "Watch free movies and TV series online — no sign-up needed.",
+  potentialAction: {
+    "@type": "SearchAction",
+    target: {
+      "@type": "EntryPoint",
+      urlTemplate: `${SITE_URL}/search?query={search_term_string}`,
+    },
+    "query-input": "required name=search_term_string",
+  },
+};
 
 export default async function Home() {
   const trendingMovies = await getTrendingMovies();
@@ -12,6 +29,10 @@ export default async function Home() {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+      />
       <section className="relative flex flex-col">
 
         <HeroSection />
@@ -36,7 +57,7 @@ export default async function Home() {
         <section className="px-4 lg:px-10 xl:px-20 py-10 md:py-15 lg:py-20">
           <div className="flex justify-between items-center mb-6">
             <h3 className="text-[clamp(1.5rem,5vw,4rem)] font-extrabold font-plus-jakarta-sans">
-              Trending TV Shows
+              Trending TV Series
             </h3>
             <Link href="/tv-shows" className="flex items-center gap-2 text-sm border-b border-black py-2 tracking-widest">
               View All

@@ -32,7 +32,7 @@ export default function MovieCard({movie, basePath = "/movie"}: MovieCardProps) 
                 <h4 className="text-sm font-plus-jakarta-sans font-semibold">{movie.title}</h4>
                 <p className="text-xs text-gray-500">
                     {movie.releaseDate.slice(0, 4)}
-                    {movie.runtime ? (
+                    {movie.mediaType === "movie" && movie.runtime && movie.runtime >= 60 ? (
                         <>
                             <span className="mx-1">·</span>
                             {movie.runtime >= 60 ? `${Math.floor(movie.runtime / 60)}h ${movie.runtime % 60}m` : `${movie.runtime}m`}

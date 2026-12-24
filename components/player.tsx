@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import {
   Collapsible,
   CollapsibleContent,
@@ -11,6 +11,11 @@ import type { Season } from "@/lib/movie";
 // Next.js keeps visited routes mounted-but-hidden (React <Activity>) for back navigation.
 // A plain iframe survives that hidden state and keeps playing audio, so src is set only
 // while the route is visible: hiding runs the effect cleanup, which blanks the iframe.
+
+// localStorage is client-only: during SSR/hydration use the server snapshot (""), then
+// React re-renders with the client snapshot. Hydration markup stays identical, no error.
+const subscribeNoop = () => () => {};
+
 export default function Player({
   sources,
   title,
@@ -21,11 +26,25 @@ export default function Player({
   tv?: { id: number; seasons: Season[] };
 }) {
   const ref = useRef<HTMLIFrameElement>(null);
+  const lastWatchedRaw = useSyncExternalStore(
+    subscribeNoop,
+    () => (tv?.id ? localStorage.getItem(`last-watched-${tv.id}`) : null) ?? "",
+    () => "",
+  );
+  const saved = useMemo(() => {
+    if (!lastWatchedRaw) return null;
+    try {
+      return JSON.parse(lastWatchedRaw) as { season: number; episode: number };
+    } catch {
+      return null;
+    }
+  }, [lastWatchedRaw]);
+
+  // User's latest click wins over the restored value
+  const [picked, setPicked] = useState<{ season: number; episode: number } | null>(null);
+  const season = picked?.season ?? saved?.season ?? tv?.seasons[0]?.number ?? 1;
+  const episode = picked?.episode ?? saved?.episode ?? 1;
   const [active, setActive] = useState(0);
-  const [season, setSeason] = useState(tv?.seasons[0]?.number ?? 1);
-  // defaultOpen must never change on an uncontrolled Collapsible — freeze the initial pick
-  const [initialSeason] = useState(season);
-  const [episode, setEpisode] = useState(1);
 
   // ponytail: episode numbers only — titles need a per-season fetch (API route)
   const activeSources = tv
@@ -46,6 +65,14 @@ export default function Player({
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [srcKey, active]);
+
+  const episodeClick = (s: number, e: number) => {
+    setPicked({ season: s, episode: e });
+    // Save to localStorage so the next visit to this page can restore the last watched episode.
+    try {
+      localStorage.setItem(`last-watched-${tv?.id}`, JSON.stringify({ season: s, episode: e }));
+    } catch {}
+  }
 
   return (
     <div className="flex flex-col w-full">
@@ -82,9 +109,9 @@ export default function Player({
           </div>
         </div>
       {tv && tv.seasons.length > 0 && (
-        <div className="mt-5 text-white bg-black/40 rounded-lg p-4 flex flex-col gap-1">
+        <div key={saved?.season ?? "default"} className="mt-5 text-white bg-black/40 rounded-lg p-4 flex flex-col gap-1">
           {tv.seasons.map((s) => (
-            <Collapsible key={s.number} defaultOpen={s.number === initialSeason} className="border-b border-white/10 last:border-b-0">
+            <Collapsible key={s.number} defaultOpen={s.number === (saved?.season ?? tv.seasons[0]?.number)} className="border-b border-white/10 last:border-b-0">
               <CollapsibleTrigger className="text-lg font-bold py-2 hover:text-neutral-300 w-full text-left cursor-pointer">
                 {s.name} ({s.episodeCount} episodes)
               </CollapsibleTrigger>
@@ -96,7 +123,7 @@ export default function Player({
                   ).map((ep) => (
                     <li key={ep.number}>
                       <button
-                        onClick={() => { setSeason(s.number); setEpisode(ep.number); }}
+                        onClick={() => episodeClick(s.number, ep.number)}
                         className={s.number === season && ep.number === episode
                           ? "cursor-pointer px-2.5 py-1 rounded bg-white text-black text-left"
                           : "cursor-pointer px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 text-left"}
