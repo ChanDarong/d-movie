@@ -85,7 +85,7 @@ export default function Player({
         <div className="mt-5 text-white bg-black/40 rounded-lg p-4 flex flex-col gap-1">
           {tv.seasons.map((s) => (
             <Collapsible key={s.number} defaultOpen={s.number === initialSeason} className="border-b border-white/10 last:border-b-0">
-              <CollapsibleTrigger className="text-lg font-bold py-2 hover:text-neutral-300 w-full text-left">
+              <CollapsibleTrigger className="text-lg font-bold py-2 hover:text-neutral-300 w-full text-left cursor-pointer">
                 {s.name} ({s.episodeCount} episodes)
               </CollapsibleTrigger>
               <CollapsibleContent>
@@ -99,7 +99,7 @@ export default function Player({
                         onClick={() => { setSeason(s.number); setEpisode(ep.number); }}
                         className={s.number === season && ep.number === episode
                           ? "cursor-pointer px-2.5 py-1 rounded bg-white text-black text-left"
-                          : "px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 text-left"}
+                          : "cursor-pointer px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 text-left"}
                       >
                         {ep.name
                           ? <><b>Ep {ep.number} : </b>{ep.name}</>
