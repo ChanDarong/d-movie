@@ -4,6 +4,7 @@ import MovieCard from "../components/movie-card";
 import { Icon } from "@iconify/react";
 import Link from "next/link";
 import SeeAllLink from "./see-all";
+import ScrollRow from "@/components/scroll-row";
 import { Movie } from "@/lib/movie";
 
 type HomeSectionProps = {
@@ -33,12 +34,14 @@ export default function HomeSection({ type, datas }: HomeSectionProps) {
               <Icon icon="bi:arrow-right" />
             </Link>
           </div>
-          <div className="flex flex-nowrap gap-6 overflow-auto">
+          <ScrollRow label={title}>
             {datas.map((data) => (
-              <MovieCard key={data.id} movie={data} className="w-[clamp(170px,50vw,250px)] flex-shrink-0" />
+              <div key={data.id} className="snap-start shrink-0">
+                <MovieCard movie={data} className="w-[clamp(170px,50vw,250px)]" />
+              </div>
             ))}
             <SeeAllLink href={seeAll} />
-          </div>
+          </ScrollRow>
         </section>
     )
 }

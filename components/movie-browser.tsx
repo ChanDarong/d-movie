@@ -4,19 +4,21 @@ import clsx from "clsx";
 import { getGenres, getMovies } from "@/lib/movie";
 import { getTVShows } from "@/lib/tv";
 import MovieGrid, { MovieGridSkeleton } from "@/components/movie-grid";
+import ScrollRow from "@/components/scroll-row";
 
 // Shared browse block: genre pills + infinite-scroll grid (used by /movie and /search)
 export default async function MovieBrowser({ genre, basePath = "/movie", kind = "movie" }: { genre?: number; basePath?: string; kind?: "all" | "movie" | "tv" }) {
     const kinds = ["movie", "tv"];
     const genres = await getGenres(kind);
     const key = `${basePath}-${genre ?? "all"}-${kind}`;
+
     return (
         <>
             <section className="px-4 lg:px-10 xl:px-20 pt-5">
-                <div className="flex gap-2 overflow-auto py-2 no-scrollbar">
+                <ScrollRow label="genres" inset="4" gapClassName="gap-2">
                     {basePath !== "/animation" && (
                         <Link href={basePath} className={clsx(
-                            "px-4 py-2  text-white rounded-full text-sm font-semibold cursor-pointer text-nowrap",
+                            "px-4 py-2 text-white rounded-full text-sm font-semibold cursor-pointer text-nowrap shrink-0 snap-start",
                             {
                                 "bg-red-700": !genre,
                                 "bg-neutral-800": genre,
@@ -28,7 +30,7 @@ export default async function MovieBrowser({ genre, basePath = "/movie", kind = 
                     
                     {basePath !== "/animation" ? genres.map((g) => (
                         <Link href={`${basePath}?genre=${g.id}`} key={g.id} className={clsx(
-                            "px-4 py-2 text-white rounded-full text-sm font-semibold cursor-pointer text-nowrap",
+                            "px-4 py-2 text-white rounded-full text-sm font-semibold cursor-pointer text-nowrap shrink-0 snap-start",
                             {
                                 "bg-red-700": g.id === genre,
                                 "bg-neutral-800": g.id !== genre,
@@ -39,7 +41,7 @@ export default async function MovieBrowser({ genre, basePath = "/movie", kind = 
                     )) :
                         kinds.map((k) => (
                             <Link href={`${basePath}?genre=${genre}&kind=${k}`} key={k} className={clsx(
-                                "px-4 py-2 text-white rounded-full text-sm font-semibold cursor-pointer text-nowrap",
+                                "px-4 py-2 text-white rounded-full text-sm font-semibold cursor-pointer text-nowrap shrink-0 snap-start",
                                 {
                                     "bg-red-700": k === kind,
                                     "bg-neutral-800": k !== kind,
@@ -49,7 +51,7 @@ export default async function MovieBrowser({ genre, basePath = "/movie", kind = 
                             </Link>
                         )) 
                     }
-                </div>
+                </ScrollRow>
             </section>
 
             <section className="px-4 lg:px-10 xl:px-20 pt-7 pb-10 md:pt-10 md:pb-15 lg:pt-15 lg:pb-20 border-b border-neutral-400">
