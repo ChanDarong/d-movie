@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import Loading from "./loading";
 import MovieBrowser from "@/components/movie-browser";
+import Image from "next/image";
+import PageBanner from "@/components/page-banner";
 
 
 export const metadata: Metadata = {
@@ -23,11 +25,10 @@ export default function MoviesPage({ searchParams }: MoviesPageProps) {
     return (
         <div className="relative flex flex-col">
             {/* h-[20vh] sm:h-[25vh] md:h-[30vh] */}
-            <section className="px-4 lg:px-10 xl:px-20 pt-20 pb-7 bg-black">
-                <div className="flex flex-col justify-end h-full">
-                    <h1 className="text-[clamp(4rem,12vw,9rem)] font-semibold font-plus-jakarta-sans text-white">Movies</h1>
-                </div>
-            </section>
+            <PageBanner
+                title="Movies"
+                subtitle="Explore and watch movies online free on DHPlix — browse by genre, trending and new releases." backgroundImage="/dhplix_collage_16x9.jpg"
+            />
 
             <Suspense fallback={<Loading />}>
                 <MovieResults searchParams={searchParams} />

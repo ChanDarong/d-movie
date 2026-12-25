@@ -41,7 +41,7 @@ export default function Header({ className, genres }: { className?: string; genr
     const pathname = usePathname()
 
     return (<>
-        <header className={clsx("text-white absolute w-full grid grid-cols-[1fr_auto_1fr] px-6 lg:px-10 xl:px-20 py-4 md:py-7 bg-gradient-to-b from-black/25 vai-transparent to-transparent", className)}>
+        <header className={clsx("text-white absolute w-full grid grid-cols-[1fr_auto_1fr] px-6 lg:px-10 xl:px-20 py-4 md:py-7 bg-gradient-to-b from-black/25 to-transparent", className)}>
             <Link href="/" className="flex items-center">
                 <p className="text-2xl font-bold font-plus-jakarta-sans">
                     DH

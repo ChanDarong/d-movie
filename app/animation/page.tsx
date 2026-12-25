@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import Loading from "../movie/loading";
 import MovieBrowser from "@/components/movie-browser";
+import PageBanner from "@/components/page-banner";
 
 
 export const metadata: Metadata = {
@@ -24,11 +25,13 @@ export default function AnimationPage({ searchParams }: AnimationPageProps) {
     return (
         <div className="relative flex flex-col">
             {/* h-[20vh] sm:h-[25vh] md:h-[30vh] */}
-            <section className="px-4 lg:px-10 xl:px-20 pt-20 pb-7 bg-black">
-                <div className="flex flex-col justify-end h-full">
-                    <h1 className="text-[clamp(4rem,12vw,9rem)] font-semibold font-plus-jakarta-sans text-white">Animation</h1>
-                </div>
-            </section>
+            <PageBanner 
+                title="Animation"
+                subtitle="Explore and watch animation movies and TV shows online free on DHPlix — browse by genre, trending and new releases."
+                fromColor="from-yellow-900"
+                bgColor="bg-yellow-900"
+                backgroundImage="/dhplix_collage_16x9.jpg"
+            />
 
             <Suspense fallback={<Loading />}>
                 <AnimationSearchResult searchParams={searchParams} />
