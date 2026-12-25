@@ -41,7 +41,11 @@ export default function MovieGrid({ initialMovies, genre, endpoint = "/api/movie
             try {
                 const res = await fetch(`${endpoint}?page=${page + 1}${genre ? `&genre=${genre}` : ""}`);
                 const next = (await res.json()) as Movie[];
-                setMovies((prev) => [...prev, ...next]);
+                setMovies((prev) => {
+                    // TMDB date-sorted pages drift between requests — skip ids already shown
+                    const seen = new Set(prev.map((p) => p.id));
+                    return [...prev, ...next.filter((m) => !seen.has(m.id))];
+                });
                 setPage(page + 1);
                 if (next.length < PAGE_SIZE) setHasMore(false);
             } finally {
